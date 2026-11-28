@@ -1164,3 +1164,10 @@ Entries:
   id: 139
   time: '2026-11-27T04:24:34.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/421
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Added pins that can be attached to jumpsuits.
+  id: 140
+  time: '2026-11-28T21:20:06.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/424
