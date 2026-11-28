@@ -137,3 +137,9 @@
     blockedBy:
       slots:
       - OUTERCLOTHING
+
+- type: entity
+  abstract: true
+  id: ClothingPinnableBase
+  components:
+  - type: PinnableClothing

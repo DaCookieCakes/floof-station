@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [SolutionFood, SolutionToolNormal, Clothing, AllowSuitStorageClothing, BaseSlicingRefinable, MoffStainableClothingBase] # FLOOF: 'AllowSuitStorageClothing' # Moffstation - mixed in MoffStainableClothingBase
+  parent: [SolutionFood, SolutionToolNormal, Clothing, AllowSuitStorageClothing, BaseSlicingRefinable, MoffStainableClothingBase, ClothingPinnableBase] # FLOOF: 'AllowSuitStorageClothing', 'ClothingPinnableBase' # Moffstation - mixed in MoffStainableClothingBase
   id: UnsensoredClothingUniformBase
   components:
   - type: Sprite

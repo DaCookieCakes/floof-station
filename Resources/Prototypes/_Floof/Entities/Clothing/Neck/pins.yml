@@ -8,6 +8,7 @@
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
   - type: Clothing
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
+  - type: Pin
 
 - type: entity
   parent: ClothingMedalBase
@@ -19,6 +20,7 @@
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
   - type: Clothing
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
+  - type: Pin
 
 - type: entity
   parent: ClothingMedalBase
@@ -30,3 +32,4 @@
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
   - type: Clothing
     sprite: _Floof/Clothing/Neck/Pins/pin_star.rsi
+  - type: Pin
