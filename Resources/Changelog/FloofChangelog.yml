@@ -1189,3 +1189,14 @@ Entries:
   id: 142
   time: '2026-11-29T11:10:04.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/427
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported Nikko's Naughty Nectar, Boykisser Energy, anisette and
+        bottle'o'cum.
+    - type: Tweak
+      message: Pwr Game and Dr. Gibb machines now stock Gator Aid.
+  id: 143
+  time: '2026-11-29T12:06:18.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/428
