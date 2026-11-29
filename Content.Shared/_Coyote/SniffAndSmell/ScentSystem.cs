@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Shared.Consent;
+using Content.Shared._Floof.Consent.Systems; // Floof - Consent toggles
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -18,15 +18,15 @@ namespace Content.Shared._Coyote.SniffAndSmell;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class ScentSystem : EntitySystem
+public sealed partial class ScentSystem : EntitySystem // Floof - partial for [Dependency]
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedInteractionSystem _interact = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
-    [Dependency] private readonly IRobustRandom _rng = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedConsentSystem _consent = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedInteractionSystem _interact = default!;
+    [Dependency] private IGameTiming _time = default!;
+    [Dependency] private IRobustRandom _rng = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedConsentSystem _consent = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     public TimeSpan BaseSmellCooldown = TimeSpan.FromSeconds(5);
     public TimeSpan NextSmellDetectionTime = TimeSpan.Zero;
@@ -107,8 +107,7 @@ public sealed class ScentSystem : EntitySystem
                         popupMsg,
                         args.User,
                         args.User,
-                        PopupType.MediumCautionLingering,
-                        false);
+                        PopupType.MediumCaution); // Floof - no lingering popups
                 }
             };
             args.Verbs.Add(passiveVerb);
@@ -146,8 +145,7 @@ public sealed class ScentSystem : EntitySystem
                         popupMsg,
                         args.User,
                         args.User,
-                        PopupType.MediumCautionLingering,
-                        false);
+                        PopupType.MediumCaution); // Floof - no lingering popups
                 }
             };
             args.Verbs.Add(toggleVerb);
@@ -713,10 +711,10 @@ public sealed class ScentSystem : EntitySystem
         }
         // The actual message!
 
-        var smellKind = PopupType.SmallLingering;
+        var smellKind = PopupType.Small; // Floof - no lingering popups
         if (proto.Stinky)
         {
-            smellKind = PopupType.SmallCautionLingering;
+            smellKind = PopupType.SmallCaution; // Floof - no lingering popups
         }
 
         var locmsg = Loc.GetString(
@@ -729,8 +727,7 @@ public sealed class ScentSystem : EntitySystem
             locmsg,
             uid,
             uid,
-            smellKind,
-            false);
+            smellKind); // Floof - no lingering popups
     }
 
     /// <summary>
@@ -793,8 +790,7 @@ public sealed class ScentSystem : EntitySystem
                 sniffedMsg,
                 scentUid,
                 scentUid,
-                PopupType.SmallLingering,
-                false);
+                PopupType.Small); // Floof - no lingering popups
         }
     }
 
@@ -840,8 +836,6 @@ public sealed class ScentSystem : EntitySystem
     private bool LewdOkay(EntityUid uid, bool lood)
     {
         if (!lood)
-            return true;
-        if (HasComp<AdminGhostComponent>(uid))
             return true;
         return _consent.HasConsent(uid, "CanSmellLewdScents");
         // dont like the fact that consents default to *ON*

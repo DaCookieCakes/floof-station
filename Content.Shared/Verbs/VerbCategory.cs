@@ -96,5 +96,7 @@ namespace Content.Shared.Verbs
 
         public static readonly VerbCategory SpawnHere = new("verb-categories-spawn-here", "/Textures/Interface/character.svg.192dpi.png"); // Floof - Persistence
 
+        public static readonly VerbCategory Actions = new("verb-categories-actions", null); // Floof - Scents
+
     }
 }

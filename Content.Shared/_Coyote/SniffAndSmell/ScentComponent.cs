@@ -19,6 +19,5 @@ public sealed partial class ScentComponent : Component
     /// The actually too instance IDs too!
     /// </summary>
     [ViewVariables]
-    [DataField]
     public List<Scent> Scents = new();
 }

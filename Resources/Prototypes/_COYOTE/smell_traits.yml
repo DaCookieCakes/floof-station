@@ -5,8 +5,10 @@
   description: trait-scent-vanilla-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - ScentVanilla
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+    - ScentVanilla
 
 - type: trait
   id: ScentCitrus
@@ -14,8 +16,10 @@
   description: trait-scent-citrus-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - ScentCitrus
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+    - ScentCitrus
 
 - type: trait
   id: ScentLinen
@@ -23,8 +27,10 @@
   description: trait-scent-linen-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - ScentLinen
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+    - ScentLinen
 
 - type: trait
   id: ScentSandalwood
@@ -32,8 +38,10 @@
   description: trait-scent-sandalwood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - ScentSandalwood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+    - ScentSandalwood
 
 - type: trait
   id: ScentLavender
@@ -41,8 +49,10 @@
   description: trait-scent-lavender-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Lavender
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Lavender
 
 - type: trait
   id: ScentGreen
@@ -50,8 +60,10 @@
   description: trait-scent-greentea-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Green
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Green
 
 - type: trait
   id: ScentBergamot
@@ -59,8 +71,10 @@
   description: trait-scent-bergamot-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Bergamot
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Bergamot
 
 - type: trait
   id: ScentEucalyptus
@@ -68,8 +82,10 @@
   description: trait-scent-eucalyptus-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Eucalyptus
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Eucalyptus
 
 - type: trait
   id: ScentCedarwood
@@ -77,8 +93,10 @@
   description: trait-scent-cedarwood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cedarwood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cedarwood
 
 - type: trait
   id: ScentMint
@@ -86,8 +104,10 @@
   description: trait-scent-mint-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Mint
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Mint
 
 - type: trait
   id: ScentRosewater
@@ -95,8 +115,10 @@
   description: trait-scent-rosewater-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Rosewater
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Rosewater
 
 - type: trait
   id: ScentJasmine
@@ -104,8 +126,10 @@
   description: trait-scent-jasmine-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Jasmine
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Jasmine
 
 - type: trait
   id: ScentLemon
@@ -113,8 +137,10 @@
   description: trait-scent-lemonzest-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Lemon
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Lemon
 
 - type: trait
   id: ScentPine
@@ -122,8 +148,10 @@
   description: trait-scent-pine-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Pine
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Pine
 
 - type: trait
   id: ScentWarm
@@ -131,8 +159,10 @@
   description: trait-scent-warmhoney-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Warm
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Warm
 
 - type: trait
   id: ScentRain
@@ -140,8 +170,10 @@
   description: trait-scent-rain-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Rain
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Rain
 
 - type: trait
   id: ScentApples
@@ -149,8 +181,10 @@
   description: trait-scent-apples-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Apples
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Apples
 
 - type: trait
   id: ScentCloves
@@ -158,8 +192,10 @@
   description: trait-scent-cloves-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cloves
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cloves
 
 - type: trait
   id: ScentDark
@@ -167,8 +203,10 @@
   description: trait-scent-darkchocolate-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Dark
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Dark
 
 - type: trait
   id: ScentOrange
@@ -176,8 +214,10 @@
   description: trait-scent-orangeblossoms-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Orange
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Orange
 
 - type: trait
   id: ScentLeather
@@ -185,8 +225,10 @@
   description: trait-scent-leather-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Leather
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Leather
 
 - type: trait
   id: ScentAloe
@@ -194,8 +236,10 @@
   description: trait-scent-aloe-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Aloe
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Aloe
 
 - type: trait
   id: ScentCardamom
@@ -203,8 +247,10 @@
   description: trait-scent-cardamom-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cardamom
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cardamom
 
 - type: trait
   id: ScentPeaches
@@ -212,8 +258,10 @@
   description: trait-scent-peaches-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Peaches
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Peaches
 
 - type: trait
   id: ScentBasil
@@ -221,8 +269,10 @@
   description: trait-scent-basil-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Basil
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Basil
 
 - type: trait
   id: ScentSmoked
@@ -230,8 +280,10 @@
   description: trait-scent-smokedwood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Smoked
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Smoked
 
 - type: trait
   id: ScentMilk
@@ -239,8 +291,10 @@
   description: trait-scent-milkandsugar-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Milk
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Milk
 
 - type: trait
   id: ScentIris
@@ -248,8 +302,10 @@
   description: trait-scent-iris-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Iris
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Iris
 
 - type: trait
   id: ScentGrapefruit
@@ -257,8 +313,10 @@
   description: trait-scent-grapefruit-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Grapefruit
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Grapefruit
 
 - type: trait
   id: ScentFrankincense
@@ -266,8 +324,10 @@
   description: trait-scent-frankincense-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Frankincense
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Frankincense
 
 - type: trait
   id: ScentPears
@@ -275,8 +335,10 @@
   description: trait-scent-pears-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Pears
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Pears
 
 - type: trait
   id: ScentTobacco
@@ -284,8 +346,10 @@
   description: trait-scent-tobacco-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Tobacco
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Tobacco
 
 - type: trait
   id: ScentSoap
@@ -293,8 +357,10 @@
   description: trait-scent-soap-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Soap
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Soap
 
 - type: trait
   id: ScentChamomile
@@ -302,8 +368,10 @@
   description: trait-scent-chamomile-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Chamomile
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Chamomile
 
 - type: trait
   id: ScentFig
@@ -311,8 +379,10 @@
   description: trait-scent-fig-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Fig
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Fig
 
 - type: trait
   id: ScentOzone
@@ -320,8 +390,10 @@
   description: trait-scent-ozone-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Ozone
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Ozone
 
 - type: trait
   id: ScentSweat
@@ -329,8 +401,10 @@
   description: trait-scent-sweat-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Sweat
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Sweat
 
 - type: trait
   id: ScentOil
@@ -338,8 +412,10 @@
   description: trait-scent-oil-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Oil
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Oil
 
 - type: trait
   id: ScentMotor
@@ -347,8 +423,10 @@
   description: trait-scent-motoroil-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Motor
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Motor
 
 - type: trait
   id: ScentSoil
@@ -356,8 +434,10 @@
   description: trait-scent-soil-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Soil
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Soil
 
 - type: trait
   id: ScentAlmond
@@ -365,8 +445,10 @@
   description: trait-scent-almond-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Almond
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Almond
 
 - type: trait
   id: ScentPatchouli
@@ -374,8 +456,10 @@
   description: trait-scent-patchouli-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Patchouli
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Patchouli
 
 - type: trait
   id: ScentBlueberry
@@ -383,8 +467,10 @@
   description: trait-scent-blueberry-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Blueberry
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Blueberry
 
 - type: trait
   id: ScentCinnamon
@@ -392,8 +478,10 @@
   description: trait-scent-cinnamon-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cinnamon
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cinnamon
 
 - type: trait
   id: ScentSea
@@ -401,8 +489,10 @@
   description: trait-scent-seasalt-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Sea
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Sea
 
 - type: trait
   id: ScentWildflowers
@@ -410,8 +500,10 @@
   description: trait-scent-wildflowers-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Wildflowers
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Wildflowers
 
 - type: trait
   id: ScentMetal
@@ -419,8 +511,10 @@
   description: trait-scent-metal-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Metal
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Metal
   
 - type: trait
   id: ScentPennies
@@ -428,8 +522,10 @@
   description: trait-scent-pennies-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Pennies
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Pennies
 
 # Lewd smells
 - type: trait
@@ -438,8 +534,10 @@
   description: trait-scent-musk-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - ScentLewdMusk
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+    - ScentLewdMusk
 
 - type: trait
   id: ScentHeat
@@ -447,8 +545,10 @@
   description: trait-scent-heat-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Heat
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Heat
 
 - type: trait
   id: ScentLatex
@@ -456,8 +556,10 @@
   description: trait-scent-latex-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Latex
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Latex
 
 - type: trait
   id: ScentBoystink
@@ -465,8 +567,10 @@
   description: trait-scent-boystink-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Boystink
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Boystink
 
 - type: trait
   id: ScentBoysmell
@@ -474,8 +578,10 @@
   description: trait-scent-boysmell-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Boysmell
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Boysmell
 
 - type: trait
   id: ScentSkunk
@@ -483,8 +589,10 @@
   description: trait-scent-skunk-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Skunk
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Skunk
 
 - type: trait
   id: ScentGirlstink
@@ -492,8 +600,10 @@
   description: trait-scent-girlstink-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Girlstink
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Girlstink
 
 - type: trait
   id: ScentGirlsmell
@@ -501,8 +611,10 @@
   description: trait-scent-girlsmell-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Girlsmell
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Girlsmell
 
 - type: trait
   id: ScentSpaceweed
@@ -510,8 +622,10 @@
   description: trait-scent-spaceweed-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - Spaceweed
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Spaceweed
 
 - type: trait
   id: ScentGunpowder
@@ -519,8 +633,10 @@
   description: trait-scent-gunpowder-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Gunpowder
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Gunpowder
 
 - type: trait
   id: ScentSmoke
@@ -528,8 +644,10 @@
   description: trait-scent-smoke-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Smoke
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Smoke
 
 - type: trait
   id: ScentCigarettes
@@ -537,8 +655,10 @@
   description: trait-scent-cigarettes-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cigarettes
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cigarettes
 
 - type: trait
   id: ScentStrawberry
@@ -546,8 +666,10 @@
   description: trait-scent-strawberry-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Strawberry
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Strawberry
 
 - type: trait
   id: ScentFreshBread
@@ -555,8 +677,10 @@
   description: trait-scent-freshbread-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - FreshBread
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - FreshBread
 
 - type: trait
   id: ScentOrangeCreamsicle
@@ -564,8 +688,10 @@
   description: trait-scent-orangecreamsicle-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - OrangeCreamsicle
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - OrangeCreamsicle
 
 - type: trait
   id: ScentCookies
@@ -573,8 +699,10 @@
   description: trait-scent-cookies-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cookies
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cookies
 
 - type: trait
   id: ScentCherryblossom
@@ -582,8 +710,10 @@
   description: trait-scent-cherryblossom-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cherryblossom
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cherryblossom
 
 - type: trait
   id: ScentCherries
@@ -591,8 +721,10 @@
   description: trait-scent-cherries-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Cherries
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Cherries
 
 - type: trait
   id: ScentHazelnut
@@ -600,8 +732,10 @@
   description: trait-scent-hazelnut-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Hazelnut
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Hazelnut
 
 - type: trait
   id: ScentAshwood
@@ -609,8 +743,10 @@
   description: trait-scent-ashwood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Ashwood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Ashwood
 
 - type: trait
   id: ScentHarshChemicals
@@ -618,8 +754,10 @@
   description: trait-scent-harshchemicals-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - HarshChemicals
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - HarshChemicals
 
 - type: trait
   id: ScentAcrid
@@ -627,8 +765,10 @@
   description: trait-scent-acrid-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Acrid
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Acrid
 
 - type: trait
   id: ScentLiquor
@@ -636,8 +776,10 @@
   description: trait-scent-liquor-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Liquor
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Liquor
 
 - type: trait
   id: ScentWeldingFuel
@@ -645,8 +787,10 @@
   description: trait-scent-weldingfuel-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - WeldingFuel
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - WeldingFuel
 
 - type: trait
   id: ScentDust
@@ -654,8 +798,10 @@
   description: trait-scent-dust-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Dust
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Dust
 
 - type: trait
   id: ScentOldBooks
@@ -663,8 +809,10 @@
   description: trait-scent-oldbooks-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - OldBooks
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - OldBooks
 
 - type: trait
   id: ScentBurningPlastic
@@ -672,8 +820,10 @@
   description: trait-scent-burningplastic-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - BurningPlastic
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - BurningPlastic
 
 - type: trait
   id: ScentMail
@@ -681,8 +831,10 @@
   description: trait-scent-mail-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Mail
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Mail
 
 - type: trait
   id: ScentGlue
@@ -690,8 +842,10 @@
   description: trait-scent-glue-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Glue
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Glue
 
 - type: trait
   id: ScentSuperglue
@@ -699,8 +853,10 @@
   description: trait-scent-superglue-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Superglue
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Superglue
 
 - type: trait
   id: ScentPaint
@@ -708,8 +864,10 @@
   description: trait-scent-paint-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Paint
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Paint
 
 - type: trait
   id: ScentPaintThinner
@@ -717,8 +875,10 @@
   description: trait-scent-paintthinner-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - PaintThinner
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - PaintThinner
 
 - type: trait
   id: ScentCookingOil
@@ -726,8 +886,10 @@
   description: trait-scent-cookingoil-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - CookingOil
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - CookingOil
 
 - type: trait
   id: ScentGarlic
@@ -735,8 +897,10 @@
   description: trait-scent-garlic-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Garlic
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Garlic
 
 - type: trait
   id: ScentSpices
@@ -744,8 +908,10 @@
   description: trait-scent-spices-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Spices
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Spices
 
 - type: trait
   id: ScentFastFood
@@ -753,8 +919,10 @@
   description: trait-scent-fastfood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - FastFood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - FastFood
 
 - type: trait
   id: ScentKitchen
@@ -762,8 +930,10 @@
   description: trait-scent-kitchen-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Kitchen
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Kitchen
 
 - type: trait
   id: ScentBlood
@@ -771,8 +941,10 @@
   description: trait-scent-kitchen-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Blood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Blood
 
 - type: trait
   id: ScentBankCustomers
@@ -780,8 +952,10 @@
   description: trait-scent-bankcustomers-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - BankCustomers
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - BankCustomers
 
 - type: trait
   id: ScentBirthdayCake
@@ -789,8 +963,10 @@
   description: trait-scent-birthdaycake-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - BirthdayCake
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - BirthdayCake
 
 - type: trait
   id: ScentBubblegum
@@ -798,8 +974,10 @@
   description: trait-scent-bubblegum-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Bubblegum
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Bubblegum
 
 - type: trait
   id: ScentBerries
@@ -807,8 +985,10 @@
   description: trait-scent-berries-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Berries
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Berries
 
 - type: trait
   id: ScentRedwood
@@ -816,8 +996,10 @@
   description: trait-scent-redwood-desc
   category: Scents
   cost: 1
-  scentProtos:
-  - Redwood
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - Redwood
 
 - type: trait
   id: ScentHotdogWater
@@ -825,6 +1007,8 @@
   description: trait-scent-hotdogwater-desc
   category: ScentsNSFW
   cost: 1
-  scentProtos:
-  - HotdogWater
+  effects: # Floof - trait effects
+  - !type:AddScentsEffect
+    scents:
+      - HotdogWater
 

@@ -18,19 +18,16 @@ public sealed class SmellTicket(
     /// <summary>
     /// The proto for the scent this ticket is for
     /// </summary>
-    [DataField]
     public ProtoId<ScentPrototype> ScentProto = scentProto;
 
     /// <summary>
     /// The unique-ish ID for the scent instance this ticket is for
     /// </summary>
-    [DataField]
     public string ScentInstanceId = scentGuid;
 
     /// <summary>
     /// The entity that this smell came from
     /// </summary>
-    [DataField]
     public EntityUid SourceEntity = sourceEntity;
 
     /// <summary>
@@ -38,25 +35,21 @@ public sealed class SmellTicket(
     /// Higher priority tickets get processed first.
     /// Based on proximity and other factors.
     /// </summary>
-    [DataField]
     public double Priority = 0.1;
 
     /// <summary>
     /// Map coords of where the ticket was made
     /// </summary>
-    [DataField]
     public MapCoordinates OriginCoordinates = origin;
 
     /// <summary>
     /// Time when this ticket was created
     /// </summary>
-    [DataField]
     public TimeSpan CreatedTime = createdTime;
 
     /// <summary>
     /// Last recorded distance from source
     /// </summary>
-    [DataField]
     public float Distance = distance;
 
     /// <summary>
