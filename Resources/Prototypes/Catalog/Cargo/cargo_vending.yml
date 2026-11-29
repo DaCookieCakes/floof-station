@@ -41,7 +41,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 2550 # Floof - restock contents
+  cost: 2650 # Floof - restock contents
   category: cargoproduct-category-name-service
   group: market
 

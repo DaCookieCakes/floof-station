@@ -6,16 +6,8 @@
   name: shuttle weapons control console
   description: A computer for controlling linked shuttle weapons and scanning nearby objects.
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: solar_screen
-    - map: ["computerLayerKeys"]
-      state: generic_keys
+  - type: ComputerVisuals
+    stateScreen: solar_screen
   - type: Computer
     board: ShuttleWeaponsConsoleCircuitboard
   - type: PointLight
@@ -41,8 +33,6 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
   - type: DeviceNetworkRequiresPower
-  - type: ApcPowerReceiver
-    powerLoad: 500
   - type: ExtensionCableReceiver
   - type: Destructible
     thresholds:

@@ -13,15 +13,19 @@
     - type: Sprite
       sprite: _Starlight/Structures/Machines/computers.rsi
       layers:
-        - map: ["computerLayerBody"]
+        - map: ["enum.ComputerVisualLayers.Frame"]
           sprite: Structures/Machines/computers.rsi
-          state: computer
-        - map: ["computerLayerKeyboard"]
-          state: gunnery_keyboard
-        - map: ["computerLayerScreen"]
-          state: gunnery_screen
-        - map: ["computerLayerKeys"]
-          state: gunnery_keyboard
+        - map: ["enum.ComputerVisualLayers.Keyboard"]
+        - map: ["enum.ComputerVisualLayers.Screen"]
+        - map: ["enum.ComputerVisualLayers.Keys"]
+        - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+          sprite: Structures/Machines/computers.rsi
+    - type: ComputerVisuals
+      stateFrame: computer
+      stateKeyboard: gunnery_keyboard
+      stateScreen: gunnery_screen
+      stateKeys: gunnery_keyboard
+      statePanel: generic_panel_open
     - type: GunneryConsole
     - type: RadarConsole
       maxRange: 512

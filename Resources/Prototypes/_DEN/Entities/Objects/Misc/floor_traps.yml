@@ -259,7 +259,7 @@
     sound:
       params:
         volume: -12
-      path: /Audio/Effects/Lightning/strobeepsilon.ogg
+      path: /Audio/_DEN/Effects/Lightning/strobeepsilon.ogg
     positional: true
   - type: DeleteOnTrigger
 
