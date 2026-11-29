@@ -1171,3 +1171,12 @@ Entries:
   id: 140
   time: '2026-11-28T21:20:06.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/424
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported scents! Pick one in the traits menu and others can smell you,
+        NSFW scents need consent.
+  id: 141
+  time: '2026-11-29T10:50:32.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/425
