@@ -20,13 +20,11 @@
   name: Nikkos Naughty Nectar
   description: A can of Nikko's Naughty Nectar! Best not to ask how it's made...
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: NikkosNaughtyNectar
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NikkosNaughtyNectar
+        Quantity: 40
   - type: Sprite
     sprite: _Floof/Objects/Consumable/Drinks/nnn_can.rsi
   - type: Item
@@ -38,13 +36,11 @@
   name: Boykisser Energy
   description: The REAL femboy milk!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BoykissersEnergy
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BoykissersEnergy
+        Quantity: 40
   - type: Sprite
     sprite: _Floof/Objects/Consumable/Drinks/boykisserenergy.rsi
   - type: Item

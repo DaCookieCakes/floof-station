@@ -18,7 +18,7 @@
     icon: { entity: DrinkVodkaBottleFull }
     startingInventory:
       DrinkAbsintheBottleFull: 2
-      DrinkAnisetteBottleFull: 2 # Floofstation
+      DrinkAnisetteBottleFull: 2 # Floof
       DrinkBlueCuracaoBottleFull: 2
       DrinkCognacBottleFull: 4
       DrinkCoffeeLiqueurBottleFull: 3
@@ -53,7 +53,7 @@
       DrinkEnergyDrinkCan: 8
       DrinkMilkCarton: 2
       DrinkCreamCarton: 5
-      DrinkCumBottleFull: 1 # Floofstation
+      DrinkCumBottleFull: 2 # Floof
       DrinkGrenadineBottleFull: 2
       DrinkJuiceLimeCarton: 3
       DrinkJuiceLemonCarton: 3
