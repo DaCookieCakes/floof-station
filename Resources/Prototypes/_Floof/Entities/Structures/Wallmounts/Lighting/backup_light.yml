@@ -44,6 +44,8 @@
     maxCharge: 30000
     startingCharge: 30000
   - type: BackupLight
+  - type: StaticPrice
+    price: 20
   - type: Destructible
     thresholds:
     - trigger:

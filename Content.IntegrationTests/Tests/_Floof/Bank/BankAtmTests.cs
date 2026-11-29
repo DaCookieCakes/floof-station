@@ -2,6 +2,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._Floof.Bank;
 using Content.Server.GameTicking;
+using Content.Server.Power.EntitySystems;
 using Content.Shared._Floof.Bank;
 using Content.Shared.GameTicking;
 using Content.Shared.Stacks;
@@ -24,6 +25,7 @@ public sealed class BankAtmTests : GameTest
     [SidedDependency(Side.Server)] private BankSystem _bank = default!;
     [SidedDependency(Side.Server)] private ServerGameTicker _ticker = default!;
     [SidedDependency(Side.Server)] private SharedUserInterfaceSystem _ui = default!;
+    [SidedDependency(Side.Server)] private PowerReceiverSystem _power = default!;
 
     [Test]
     [Description("Withdrawing zero, negative or uncovered amounts changes nothing; a valid withdrawal pays out cash.")]
@@ -41,6 +43,7 @@ public sealed class BankAtmTests : GameTest
         var player = ServerSession!.AttachedEntity!.Value;
 
         var atm = await SpawnAtPosition("Atm", SComp<TransformComponent>(player).Coordinates);
+        await Server.WaitPost(() => _power.SetNeedsPower(atm, false));
         // The client opens the window twice if the ATM arrives in the same state as the open UI.
         await RunTicksSync(5);
         await Server.WaitPost(() => _ui.OpenUi(atm, BankAtmUiKey.Key, player));

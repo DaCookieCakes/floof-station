@@ -630,7 +630,7 @@
     delay: 300.0
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/Effects/explosionfar.ogg
+      path: /Audio/_Floof/Effects/explosionfar.ogg
       params:
         volume: 2
   - type: EmitSoundOnLand
@@ -640,7 +640,7 @@
     sound: *landTrueCap
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/Effects/explosionfar.ogg
+      path: /Audio/_Floof/Effects/explosionfar.ogg
       params:
         volume: 2
   - type: MeleeWeapon
