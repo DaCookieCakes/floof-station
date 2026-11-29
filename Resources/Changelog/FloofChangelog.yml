@@ -1180,3 +1180,12 @@ Entries:
   id: 141
   time: '2026-11-29T10:50:32.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/425
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported nod, bow, curtsey, decline, nom, blush, wink and nuzzle
+        interactions.
+  id: 142
+  time: '2026-11-29T11:10:04.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/427
