@@ -33,7 +33,7 @@ jobs:
         git fetch --depth=1
 
     - name: Install dependencies
-      run: dotnet restore Content.Packaging/Content.Packaging.csproj
+      run: dotnet restore
 
     - name: Update changelog
       run: |
