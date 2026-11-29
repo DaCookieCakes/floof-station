@@ -9,4 +9,5 @@
     contrabandInventory:
       DrinkSodaWaterBottleFull: 2
       DrinkColaCan: 10
+      DrinkNNNCan: 20 # Floof
       ClothingHeadHatUshanka: 2
