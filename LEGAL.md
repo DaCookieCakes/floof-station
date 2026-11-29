@@ -29,6 +29,8 @@ For MIT this means you **must not** remove the copy of the MIT license from any 
 
 - Code taken from [the Starlight project](https://github.com/ss14Starlight/space-station-14) in the `_Starlight` namespace was taken under [their custom MIT-like license](/LICENSE-Starlight.txt) and sublicensed to AGPLv3.
 
+- Code taken from [Coyote Sector](https://github.com/ARF-SS13/coyote-frontier) in the `_Coyote` namespace was taken under [the AGPLv3](/LICENSE-AGPLv3.txt).
+
 Assets have distinct licenses in `attributions.yml` and `meta.json` files which must be followed individually.
 
 ## Warranty
