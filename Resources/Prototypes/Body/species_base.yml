@@ -237,6 +237,7 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
+  - type: Smeller # Floof - scents
 
 - type: entity
   abstract: true
