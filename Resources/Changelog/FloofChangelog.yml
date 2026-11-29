@@ -1200,3 +1200,10 @@ Entries:
   id: 143
   time: '2026-11-29T12:06:18.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/428
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Fixed the shuttle weapons and gunnery consoles missing their sprites.
+  id: 144
+  time: '2026-11-29T12:58:56.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/429
