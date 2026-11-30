@@ -4,6 +4,8 @@
   name: submarine console
   description: Steers the submarine and runs its sonar.
   components:
+  - type: RadarConsole
+    maxRange: 256
   - type: Sonar
   - type: PassiveSonar
   - type: UserInterface

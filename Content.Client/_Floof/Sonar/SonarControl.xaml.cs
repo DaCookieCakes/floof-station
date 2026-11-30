@@ -12,6 +12,7 @@ using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client._Floof.Sonar;
 
@@ -21,6 +22,11 @@ public sealed partial class SonarControl : BaseShuttleControl
     private readonly SonarSystem _sonar;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
+    private readonly ShaderInstance _contourShader;
+
+    private static readonly ProtoId<ShaderPrototype> ContourShader = "SonarContours";
+
+    private readonly DrawVertexUV2DColor[] _contourVertices = new DrawVertexUV2DColor[6];
 
     private EntityCoordinates? _coordinates;
 
@@ -38,6 +44,7 @@ public sealed partial class SonarControl : BaseShuttleControl
         _sonar = EntManager.System<SonarSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
+        _contourShader = IoCManager.Resolve<IPrototypeManager>().Index(ContourShader).InstanceUnique();
     }
 
     public void SetMatrix(EntityCoordinates? coordinates, Angle? angle)
@@ -173,12 +180,17 @@ public sealed partial class SonarControl : BaseShuttleControl
     {
         if (!EntManager.TryGetComponent(_consoleEntity, out SonarViewComponent? view) ||
             !EntManager.TryGetComponent(_consoleEntity, out SonarComponent? sonar) ||
-            view.Sub is not { } sub ||
-            !_sonar.TryGetCenter(sub, out var center, out var ownMap))
+            view.Sub == null ||
+            !EntManager.TryGetComponent(_consoleEntity, out TransformComponent? consoleXform) ||
+            consoleXform.MapUid is not { } ownMap)
             return;
+
+        var origin = _transform.GetWorldPosition(consoleXform);
+        DrawContours(handle, worldToView, sonar, origin, view.Range);
 
         var bounds = new Box2(Vector2.Zero, PixelSize);
         var now = Timing.CurTime;
+
         var dot = MathF.Max(MinimapScale * 0.4f, 1.5f);
         foreach (var blip in view.Blips)
         {
@@ -190,13 +202,70 @@ public sealed partial class SonarControl : BaseShuttleControl
 
             var parallax = _sonar.GetParallax(blip.Z, ownMap);
 
-            var position = Vector2.Transform(center + (blip.Position - center) * parallax, worldToView);
+            var position = Vector2.Transform(origin + (blip.Position - origin) * parallax, worldToView);
             if (bounds.Contains(position))
                 handle.DrawCircle(position, dot, sonar.Color.WithAlpha(alpha));
         }
 
         if (view.Ping is { } ping)
             DrawRing(handle, worldToView, bounds, sonar, ping, now);
+    }
+
+    private void DrawContours(DrawingHandleScreen handle,
+        Matrix3x2 worldToView,
+        SonarComponent sonar,
+        Vector2 origin,
+        float range)
+    {
+        if (_sonar.DepthMap is not { } depthMap ||
+            !Matrix3x2.Invert(worldToView, out var viewToWorld))
+            return;
+
+        var parallax = _sonar.ContourParallax;
+
+        if (range <= 0f ||
+            _sonar.SampleFloor(origin) is not { } reference)
+            return;
+
+        _contourShader.SetParameter("interval", sonar.ContourInterval);
+        _contourShader.SetParameter("major", (float) sonar.ContourMajor);
+        _contourShader.SetParameter("meters_per_pixel", new Vector2(viewToWorld.M11, viewToWorld.M12).Length() / parallax);
+        _contourShader.SetParameter("cell", depthMap.Cell);
+        _contourShader.SetParameter("color", sonar.Color);
+        _contourShader.SetParameter("color_high", sonar.ContourHighColor);
+        _contourShader.SetParameter("color_mid", sonar.ContourMidColor);
+        _contourShader.SetParameter("color_deep", sonar.ContourDeepColor);
+        _contourShader.SetParameter("color_span", sonar.ContourColorSpan);
+        _contourShader.SetParameter("reference", reference);
+        _contourShader.SetParameter("origin", origin);
+        _contourShader.SetParameter("view_range", range / parallax);
+
+        var size = PixelSize;
+        var topLeft = ContourVertex(Vector2.Zero, viewToWorld, origin, parallax, depthMap.Cell);
+        var topRight = ContourVertex(new Vector2(size.X, 0f), viewToWorld, origin, parallax, depthMap.Cell);
+        var bottomRight = ContourVertex(size, viewToWorld, origin, parallax, depthMap.Cell);
+        var bottomLeft = ContourVertex(new Vector2(0f, size.Y), viewToWorld, origin, parallax, depthMap.Cell);
+        _contourVertices[0] = topLeft;
+        _contourVertices[1] = topRight;
+        _contourVertices[2] = bottomRight;
+        _contourVertices[3] = topLeft;
+        _contourVertices[4] = bottomRight;
+        _contourVertices[5] = bottomLeft;
+
+        handle.UseShader(_contourShader);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, depthMap.Texture, _contourVertices);
+        handle.UseShader(null);
+    }
+
+    private static DrawVertexUV2DColor ContourVertex(Vector2 position,
+        Matrix3x2 viewToWorld,
+        Vector2 origin,
+        float parallax,
+        float cell)
+    {
+        var world = Vector2.Transform(position, viewToWorld);
+        var floor = origin + (world - origin) / parallax;
+        return new DrawVertexUV2DColor(position, floor / cell, Color.White);
     }
 
     private void DrawRing(DrawingHandleScreen handle,
@@ -209,7 +278,7 @@ public sealed partial class SonarControl : BaseShuttleControl
         const int segments = 96;
 
         var swept = _sonar.GetPingRadius(ping, sonar, now);
-        var radius = (swept + ping.HullRadius) * MinimapScale;
+        var radius = swept * MinimapScale;
         var color = sonar.Color.WithAlpha(SonarSystem.RingAlpha * (1f - swept / sonar.Range));
         var middle = Vector2.Transform(ping.Center, worldToView);
 

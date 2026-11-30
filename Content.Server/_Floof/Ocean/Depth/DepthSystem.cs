@@ -12,4 +12,10 @@ public sealed partial class DepthSystem : SharedDepthSystem
     {
         SetSeed(ent, _ticker.RoundId);
     }
+
+    [SubscribeLocalEvent]
+    private void OnRoundRestart(RoundRestartCleanupEvent args)
+    {
+        ClearTerrains();
+    }
 }

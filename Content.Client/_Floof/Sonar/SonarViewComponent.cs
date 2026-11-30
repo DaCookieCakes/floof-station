@@ -19,6 +19,18 @@ public sealed partial class SonarViewComponent : Component
 
     [ViewVariables]
     public SonarPing? Ping;
+
+    [ViewVariables]
+    public float Range;
+
+    [ViewVariables]
+    public float? RangeTarget;
+
+    [ViewVariables]
+    public float RangeFrom;
+
+    [ViewVariables]
+    public TimeSpan RangeStart;
 }
 
 public readonly record struct SonarBlip(
@@ -32,7 +44,6 @@ public sealed class SonarPing
 {
     public required TimeSpan Start;
     public required Vector2 Center;
-    public required float HullRadius;
     public readonly List<SonarTarget> Targets = new();
 
     public int Next;

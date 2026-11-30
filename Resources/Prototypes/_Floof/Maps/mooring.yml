@@ -67,6 +67,7 @@
                 - type: Depth
                   depth: 590
                 - type: DepthVariation
+                  terrain: Mooring
                 - type: MapLight
                   ambientLightColor: "#000000"
                 - type: Gravity
@@ -81,6 +82,7 @@
                 - type: Depth
                   depth: 600
                 - type: DepthVariation
+                  terrain: Mooring
                 - type: MapLight
                   ambientLightColor: "#000000"
                 - type: Gravity

@@ -1,7 +1,9 @@
 using System.Numerics;
 using Content.Shared._Floof.MapLayer;
+using Content.Shared._Floof.Ocean.Terrain;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Floof.Ocean.Depth;
 
@@ -11,9 +13,13 @@ public abstract partial class SharedDepthSystem : EntitySystem
     [Dependency] private SharedMapLayerSystem _layers = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     [Dependency] private EntityQuery<DepthComponent> _depthQuery;
     [Dependency] private EntityQuery<DepthTransitionComponent> _transitionQuery;
+    [Dependency] private EntityQuery<DepthVariationComponent> _variationQuery;
+
+    private readonly Dictionary<(int, ProtoId<SeafloorTerrainPrototype>), SeafloorTerrain> _terrains = new();
 
     public float? GetDepth(EntityUid map, Vector2 position)
     {
@@ -23,10 +29,36 @@ public abstract partial class SharedDepthSystem : EntitySystem
             return transition.StartDepth + (transition.EndDepth - transition.StartDepth) * t;
         }
 
-        if (!_depthQuery.TryComp(map, out var depth))
+        if (!_depthQuery.TryComp(map, out var depthComp))
             return null;
 
-        return depth.Depth;
+        if (!_variationQuery.TryComp(map, out var variation))
+            return depthComp.Depth;
+
+        return depthComp.Depth + GetTerrain(variation).GetOffset(position);
+    }
+
+    private SeafloorTerrain GetTerrain(DepthVariationComponent variation)
+    {
+        var key = (variation.Seed, variation.Terrain);
+        if (_terrains.TryGetValue(key, out var terrain))
+            return terrain;
+
+        terrain = new SeafloorTerrain(variation.Seed, _proto.Index(variation.Terrain));
+        _terrains[key] = terrain;
+        return terrain;
+    }
+
+    protected void ClearTerrains()
+    {
+        _terrains.Clear();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<SeafloorTerrainPrototype>())
+            ClearTerrains();
     }
 
     public float? GetDepth(MapCoordinates coords)
