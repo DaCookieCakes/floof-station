@@ -1207,3 +1207,10 @@ Entries:
   id: 144
   time: '2026-11-29T12:58:56.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/429
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Added seafloor terrain and depth contour lines to the submarine sonar.
+  id: 145
+  time: '2026-11-30T16:39:23.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/431
