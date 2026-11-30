@@ -9,6 +9,7 @@ on:
   #schedule:
   # - cron: '0 10 * * *'
 
+
 jobs:
   check-manifest:
     runs-on: ubuntu-latest
@@ -36,7 +37,6 @@ jobs:
     needs: check-manifest
     if: needs.check-manifest.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-
     steps:
       - name: Install dependencies
         run: sudo apt-get install -y python3-paramiko python3-lxml
@@ -73,3 +73,4 @@ jobs:
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
           GITHUB_REPOSITORY: ${{ vars.GITHUB_REPOSITORY }}
+
