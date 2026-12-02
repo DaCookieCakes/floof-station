@@ -1221,3 +1221,10 @@ Entries:
   id: 146
   time: '2026-12-02T20:09:56.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/444
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Sonar now marks abyss rifts and wrecks.
+  id: 147
+  time: '2026-12-02T22:15:54.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/445
