@@ -1,4 +1,4 @@
-﻿#if false // Floof - moved to _Floof/Arrivals
+#if false // Floof - moved to _Floof/Arrivals
 using Content.Shared.CCVar;
 using Content.Shared.Damage.Components;
 using Content.Shared.GameTicking;
