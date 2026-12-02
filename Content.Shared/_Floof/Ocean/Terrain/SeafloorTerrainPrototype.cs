@@ -22,4 +22,7 @@ public sealed partial class SeafloorTerrainPrototype : IPrototype
 
     [DataField]
     public int Octaves = 3;
+
+    [DataField]
+    public List<SeafloorPoiEntry> Pois = new();
 }

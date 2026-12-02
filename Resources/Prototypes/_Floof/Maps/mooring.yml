@@ -64,10 +64,9 @@
               components:
                 - type: MapLayerCruise
                 - type: MapFluid
-                - type: Depth
-                  depth: 590
-                - type: DepthVariation
-                  terrain: Mooring
+                - type: DepthLink
+                  z: 0
+                  offset: -10
                 - type: MapLight
                   ambientLightColor: "#000000"
                 - type: Gravity

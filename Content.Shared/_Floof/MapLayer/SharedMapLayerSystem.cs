@@ -123,7 +123,7 @@ public abstract partial class SharedMapLayerSystem : EntitySystem
     public void GetLayers(MapLayerStack stack, List<(EntityUid Map, float Z)> layers, bool noOp = false)
     {
         layers.Clear();
-        var query = EntityQueryEnumerator<MapLayerComponent>();
+        var query = AllEntityQuery<MapLayerComponent>();
         while (query.MoveNext(out var uid, out var layer))
         {
             if (layer.Stack == stack && (noOp || !layer.NoOp) && TryGetZ((uid, layer), out var z))

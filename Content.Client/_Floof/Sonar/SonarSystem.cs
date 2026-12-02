@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._Floof.MapLayer;
 using Content.Shared._Floof.MapLayer.Transit;
 using Content.Shared._Floof.Ocean.Terrain;
+using Content.Shared._Floof.Ocean.Depth;
 using Content.Shared.GameTicking;
 using Content.Client._Floof.MapLayer;
 using Content.Client._Floof.Ocean.Depth;
@@ -52,6 +53,13 @@ public sealed partial class SonarSystem : SharedSonarSystem
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _depthMap?.Invalidate();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSurfacesChanged(ref SurfacesChangedEvent ev)
+    {
+        if (ev.Map == _contourFloor)
+            _depthMap?.Invalidate();
     }
 
     [SubscribeLocalEvent]
@@ -323,7 +331,7 @@ public sealed partial class SonarSystem : SharedSonarSystem
 
     public float? SampleFloor(Vector2 position)
     {
-        return _depth.GetDepth(_contourFloor, position);
+        return _depth.GetSeabedDepth(_contourFloor, position);
     }
 
     private bool IsOutline(Entity<MapGridComponent> grid, Vector2i indices)

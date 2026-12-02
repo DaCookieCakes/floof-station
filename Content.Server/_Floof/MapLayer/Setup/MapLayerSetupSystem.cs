@@ -12,6 +12,7 @@ public sealed partial class MapLayerSetupSystem : EntitySystem
     private void OnStationPostInit(Entity<MapLayerSetupComponent> ent, ref StationPostInitEvent args)
     {
         var stack = _layers.CreateStack();
+        var layers = new List<EntityUid>();
         foreach (var entry in ent.Comp.Layers)
         {
             if (entry.GetMap(args.Station, EntityManager) is not { } layer)
@@ -29,6 +30,13 @@ public sealed partial class MapLayerSetupSystem : EntitySystem
                 EntityManager.AddComponents(layer, entry.Components);
 
             _metaData.SetEntityName(layer, $"{entry.Name} (Z {entry.Z})");
+            layers.Add(layer);
+        }
+
+        var ev = new MapLayerStackSetupEvent(stack);
+        foreach (var layer in layers)
+        {
+            RaiseLocalEvent(layer, ref ev);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._Floof.MapLayer;
 using Content.Shared._Floof.Ocean.Terrain;
+using Content.Shared._Floof.Ocean.Terrain.Surfaces;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -16,10 +17,11 @@ public abstract partial class SharedDepthSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
 
     [Dependency] private EntityQuery<DepthComponent> _depthQuery;
+    [Dependency] private EntityQuery<DepthLinkComponent> _linkQuery;
     [Dependency] private EntityQuery<DepthTransitionComponent> _transitionQuery;
     [Dependency] private EntityQuery<DepthVariationComponent> _variationQuery;
 
-    private readonly Dictionary<(int, ProtoId<SeafloorTerrainPrototype>), SeafloorTerrain> _terrains = new();
+    private readonly Dictionary<(int, ProtoId<SeafloorTerrainPrototype>), SurfaceContext> _terrains = new();
 
     public float? GetDepth(EntityUid map, Vector2 position)
     {
@@ -29,24 +31,81 @@ public abstract partial class SharedDepthSystem : EntitySystem
             return transition.StartDepth + (transition.EndDepth - transition.StartDepth) * t;
         }
 
+        if (_linkQuery.TryComp(map, out var link))
+            return link.Layer is { } target ? GetDepth(target, position) + link.Offset : null;
+
         if (!_depthQuery.TryComp(map, out var depthComp))
             return null;
 
         if (!_variationQuery.TryComp(map, out var variation))
             return depthComp.Depth;
 
-        return depthComp.Depth + GetTerrain(variation).GetOffset(position);
+        var ctx = GetContext(variation);
+        var depth = depthComp.Depth + ctx.Terrain.GetOffset(position);
+        foreach (var record in variation.Surfaces)
+        {
+            if (record.Bounds.Contains(position))
+                depth += record.Modifier.GetOffset(position, ctx);
+        }
+
+        return depth;
     }
 
-    private SeafloorTerrain GetTerrain(DepthVariationComponent variation)
+    public float? GetSeabedDepth(EntityUid map, Vector2 position)
+    {
+        if (!_transitionQuery.HasComp(map) && _linkQuery.TryComp(map, out var link))
+            return link.Layer is { } target ? GetSeabedDepth(target, position) + link.Offset : null;
+
+        if (GetDepth(map, position) is not { } depth)
+            return null;
+
+        if (_transitionQuery.HasComp(map) || !_variationQuery.TryComp(map, out var variation))
+            return depth;
+
+        var ctx = GetContext(variation);
+        foreach (var record in variation.Surfaces)
+        {
+            if (record.Bounds.Contains(position))
+                depth += record.Modifier.GetSeabedOffset(position, ctx);
+        }
+
+        return depth;
+    }
+
+    public SurfaceContext GetContext(DepthVariationComponent variation)
     {
         var key = (variation.Seed, variation.Terrain);
-        if (_terrains.TryGetValue(key, out var terrain))
-            return terrain;
+        if (_terrains.TryGetValue(key, out var ctx))
+            return ctx;
 
-        terrain = new SeafloorTerrain(variation.Seed, _proto.Index(variation.Terrain));
-        _terrains[key] = terrain;
-        return terrain;
+        ctx = new SurfaceContext(_proto, new SeafloorTerrain(variation.Seed, _proto.Index(variation.Terrain)));
+        _terrains[key] = ctx;
+        return ctx;
+    }
+
+    public void AddSurface(Entity<DepthVariationComponent> ent, SurfaceModifier modifier)
+    {
+        var record = new SurfaceRecord(modifier.GetBounds(), modifier);
+        ent.Comp.Surfaces.Add(record);
+        Dirty(ent);
+
+        var ev = new SurfacesChangedEvent(ent, record.Bounds);
+        RaiseLocalEvent(ref ev);
+    }
+
+    public bool RemoveSurface(Entity<DepthVariationComponent> ent, SurfaceModifier modifier)
+    {
+        var index = ent.Comp.Surfaces.FindIndex(r => r.Modifier == modifier);
+        if (index < 0)
+            return false;
+
+        var bounds = ent.Comp.Surfaces[index].Bounds;
+        ent.Comp.Surfaces.RemoveAt(index);
+        Dirty(ent);
+
+        var ev = new SurfacesChangedEvent(ent, bounds);
+        RaiseLocalEvent(ref ev);
+        return true;
     }
 
     protected void ClearTerrains()
@@ -79,6 +138,12 @@ public abstract partial class SharedDepthSystem : EntitySystem
         var comp = EnsureComp<DepthComponent>(map);
         comp.Depth = depth;
         Dirty(map, comp);
+    }
+
+    protected void SetLinkLayer(Entity<DepthLinkComponent> ent, EntityUid? layer)
+    {
+        ent.Comp.Layer = layer;
+        Dirty(ent);
     }
 
     protected void SetSeed(Entity<DepthVariationComponent> ent, int seed)

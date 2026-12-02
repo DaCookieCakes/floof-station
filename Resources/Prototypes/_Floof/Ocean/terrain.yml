@@ -1,2 +1,22 @@
 - type: seafloorTerrain
   id: Mooring
+  pois:
+  - min: 1
+    max: 2
+    minDistance: 600
+    maxDistance: 1500
+    clearance: 600
+    surface: !type:RandomStencilSurfaceModifier
+      stencils:
+      - SeafloorRift1
+      - SeafloorRift2
+      - SeafloorRift3
+      - SeafloorRift4
+      - SeafloorRift5
+      - SeafloorRift6
+      - SeafloorRift7
+      - SeafloorRift8
+      - SeafloorRift9
+      - SeafloorRift10
+      - SeafloorRift11
+      - SeafloorRift12
