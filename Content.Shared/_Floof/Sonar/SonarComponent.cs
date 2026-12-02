@@ -38,6 +38,12 @@ public sealed partial class SonarComponent : Component
 
     [DataField, AutoNetworkedField]
     public float ContourColorSpan = 100f;
+
+    [DataField, AutoNetworkedField]
+    public float PoiDetectRange = 1000f;
+
+    [DataField, AutoNetworkedField]
+    public float PoiLabelRange = 250f;
 }
 
 [Serializable, NetSerializable]

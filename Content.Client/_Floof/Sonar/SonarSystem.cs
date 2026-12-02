@@ -40,6 +40,8 @@ public sealed partial class SonarSystem : SharedSonarSystem
 
     public SonarDepthMap? DepthMap => _depthMap;
 
+    public EntityUid ContourFloor => _contourFloor;
+
     public float ContourParallax { get; private set; } = 1f;
 
     public override void Shutdown()

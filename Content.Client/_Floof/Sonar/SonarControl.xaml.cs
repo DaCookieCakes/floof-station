@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Shuttles.UI;
+using Content.Shared._Floof.Ocean.Depth;
 using Content.Shared._Floof.Sonar;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Systems;
@@ -25,8 +26,12 @@ public sealed partial class SonarControl : BaseShuttleControl
     private readonly ShaderInstance _contourShader;
 
     private static readonly ProtoId<ShaderPrototype> ContourShader = "SonarContours";
+    private static readonly LocId GenericPoiLabel = "sonar-poi-generic";
 
     private readonly DrawVertexUV2DColor[] _contourVertices = new DrawVertexUV2DColor[6];
+    private readonly Vector2[] _arrowVertices = new Vector2[3];
+
+    private const float PoiArrowSize = 8f;
 
     private EntityCoordinates? _coordinates;
 
@@ -187,6 +192,7 @@ public sealed partial class SonarControl : BaseShuttleControl
 
         var origin = _transform.GetWorldPosition(consoleXform);
         DrawContours(handle, worldToView, sonar, origin, view.Range);
+        DrawPois(handle, worldToView, sonar, origin);
 
         var bounds = new Box2(Vector2.Zero, PixelSize);
         var now = Timing.CurTime;
@@ -255,6 +261,63 @@ public sealed partial class SonarControl : BaseShuttleControl
         handle.UseShader(_contourShader);
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, depthMap.Texture, _contourVertices);
         handle.UseShader(null);
+    }
+
+    private void DrawPois(DrawingHandleScreen handle, Matrix3x2 worldToView, SonarComponent sonar, Vector2 origin)
+    {
+        if (!EntManager.TryGetComponent(_sonar.ContourFloor, out DepthVariationComponent? variation))
+            return;
+
+        var parallax = _sonar.ContourParallax;
+        foreach (var record in variation.Surfaces)
+        {
+            var label = record.Label ?? GenericPoiLabel;
+            var position = record.Modifier.Position;
+            var distance = (position - origin).Length();
+            if (distance > sonar.PoiDetectRange)
+                continue;
+
+            var view = Vector2.Transform(origin + (position - origin) * parallax, worldToView);
+            if (distance > sonar.PoiLabelRange)
+            {
+                DrawPoiArrow(handle, view, sonar.Color);
+                continue;
+            }
+
+            var text = Loc.GetString(label);
+            var dimensions = handle.GetDimensions(Font, text, UIScale);
+            handle.DrawString(Font, view - dimensions / 2f, text, UIScale, sonar.Color);
+        }
+    }
+
+    private void DrawPoiArrow(DrawingHandleScreen handle, Vector2 target, Color color)
+    {
+        var offset = target - MidPointVector;
+        if (offset.LengthSquared() <= 0f)
+            return;
+
+        var tip = target;
+
+        // Normalize the grid position if it exceeds the viewport bounds
+        // normalizing it instead of clamping it preserves the direction of the vector and prevents corner-hugging
+        var gridOffset = tip / PixelSize - new Vector2(0.5f, 0.5f);
+        var offsetMax = Math.Max(Math.Abs(gridOffset.X), Math.Abs(gridOffset.Y)) * 2f;
+        if (offsetMax > 1)
+        {
+            gridOffset = new Vector2(gridOffset.X / offsetMax, gridOffset.Y / offsetMax);
+
+            tip = (gridOffset + new Vector2(0.5f, 0.5f)) * PixelSize;
+        }
+
+        var size = PoiArrowSize * UIScale;
+        var direction = offset / offset.Length();
+        var side = new Vector2(-direction.Y, direction.X) * size / 2f;
+        var back = tip - direction * size;
+
+        _arrowVertices[0] = tip;
+        _arrowVertices[1] = back + side;
+        _arrowVertices[2] = back - side;
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _arrowVertices, color);
     }
 
     private static DrawVertexUV2DColor ContourVertex(Vector2 position,

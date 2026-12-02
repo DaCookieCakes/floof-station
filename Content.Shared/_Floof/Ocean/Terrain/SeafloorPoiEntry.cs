@@ -22,4 +22,7 @@ public sealed partial class SeafloorPoiEntry
 
     [DataField(required: true)]
     public SurfaceModifier Surface = default!;
+
+    [DataField]
+    public LocId? Label;
 }

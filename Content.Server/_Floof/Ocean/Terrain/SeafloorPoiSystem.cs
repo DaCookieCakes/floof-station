@@ -39,7 +39,7 @@ public sealed partial class SeafloorPoiSystem : EntitySystem
                     break;
 
                 placed.Add((position, entry.Clearance));
-                _depth.AddSurface(ent, entry.Surface.Place(position, ctx, random));
+                _depth.AddSurface(ent, entry.Surface.Place(position, ctx, random), entry.Label);
                 SpawnPlaceholder(ent, position);
             }
 

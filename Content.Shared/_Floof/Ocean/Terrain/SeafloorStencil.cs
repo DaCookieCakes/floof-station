@@ -6,6 +6,7 @@ namespace Content.Shared._Floof.Ocean.Terrain;
 public sealed class SeafloorStencil
 {
     public const float Hole = -1000f;
+    public const float HoleDepth = 100f;
 
     public readonly int Width;
     public readonly int Height;

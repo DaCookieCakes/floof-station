@@ -78,7 +78,7 @@ public sealed partial class StencilSurfaceModifier : SurfaceModifier
         }
 
         if (holeWeight > 0.5f)
-            return -SeafloorStencil.Hole;
+            return SeafloorStencil.HoleDepth;
 
         return weight > 0f ? -height / weight : 0f;
     }

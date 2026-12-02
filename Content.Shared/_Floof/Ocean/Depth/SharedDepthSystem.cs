@@ -83,9 +83,9 @@ public abstract partial class SharedDepthSystem : EntitySystem
         return ctx;
     }
 
-    public void AddSurface(Entity<DepthVariationComponent> ent, SurfaceModifier modifier)
+    public void AddSurface(Entity<DepthVariationComponent> ent, SurfaceModifier modifier, LocId? label = null)
     {
-        var record = new SurfaceRecord(modifier.GetBounds(), modifier);
+        var record = new SurfaceRecord(modifier.GetBounds(), modifier, label);
         ent.Comp.Surfaces.Add(record);
         Dirty(ent);
 

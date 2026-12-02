@@ -6,6 +6,7 @@
     minDistance: 600
     maxDistance: 1500
     clearance: 600
+    label: sonar-poi-abyss
     surface: !type:RandomStencilSurfaceModifier
       stencils:
       - SeafloorRift1
@@ -20,3 +21,10 @@
       - SeafloorRift10
       - SeafloorRift11
       - SeafloorRift12
+  - min: 6
+    max: 6
+    minDistance: 300
+    maxDistance: 1800
+    clearance: 250
+    surface: !type:PadSurfaceModifier
+      radius: 24
