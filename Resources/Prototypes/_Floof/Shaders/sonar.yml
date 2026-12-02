@@ -1,0 +1,4 @@
+- type: shader
+  id: SonarContours
+  kind: source
+  path: "/Textures/_Floof/Shaders/sonar_contours.swsl"
