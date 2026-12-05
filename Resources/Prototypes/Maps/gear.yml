@@ -63,3 +63,4 @@
             #silicon (5)
             StationAi: [ 1, 1 ]
             Borg: [ 0, 4 ]
+            Dogborg: [ 0, 4 ] # Floofstation
