@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Content.Omu.Common.Construction;
+using Content.Shared._Omu.Construction; // Omu
 using Content.Server.Construction.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Construction;
@@ -486,11 +486,11 @@ namespace Content.Server.Construction
             var predicate = GetPredicate(constructionPrototype.CanBuildInImpassable, mapPos);
 
             // Omu start
-            var reach = new ConstructionReachEvent(prototypeName, user, location, angle);
+            var reach = new ConstructionReachEvent(ev.PrototypeName, user, location, ev.Angle);
             RaiseLocalEvent(ref reach);
             // Omu end
             // if (!_interactionSystem.InRangeUnobstructed(user, mapPos, predicate: predicate)) // Omu
-            if (!_interactionSystem.InRangeUnobstructed(user, _transformSystem.ToMapCoordinates(reach.Target), // Omu
+            if (!_interactionSystem.InRangeUnobstructed(user, TransformSystem.ToMapCoordinates(reach.Target), // Omu
                     predicate: predicate)) // Omu
             {
                 Cleanup();

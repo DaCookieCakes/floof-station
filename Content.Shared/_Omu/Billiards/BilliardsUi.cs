@@ -3,7 +3,7 @@
 using System.Numerics;
 using Robust.Shared.Serialization;
 
-namespace Content.Omu.Shared.Billiards;
+namespace Content.Shared._Omu.Billiards;
 
 [Serializable, NetSerializable]
 public enum BilliardsUiKey : byte

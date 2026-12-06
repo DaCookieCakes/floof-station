@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
-using Content.Omu.Common.Construction;
-using Content.Omu.Shared.Construction.Conditions;
+using Content.Shared._Omu.Construction;
+using Content.Shared._Omu.Construction.Conditions;
 using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Prototypes;
 
-namespace Content.Omu.Server.Construction;
+namespace Content.Server._Omu.Construction;
 
-public sealed class ConstructionReachSystem : EntitySystem
+public sealed partial class ConstructionReachSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

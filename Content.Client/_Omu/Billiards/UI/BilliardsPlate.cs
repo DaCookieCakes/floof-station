@@ -2,11 +2,11 @@
 
 using System.Numerics;
 using Content.Client.Stylesheets;
-using Content.Omu.Shared.Billiards;
+using Content.Shared._Omu.Billiards;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 
-namespace Content.Omu.Client.Billiards.UI;
+namespace Content.Client._Omu.Billiards.UI;
 
 public sealed class BilliardsPlate : PanelContainer
 {

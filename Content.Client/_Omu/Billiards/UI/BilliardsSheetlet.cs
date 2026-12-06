@@ -6,7 +6,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using static Content.Client.Stylesheets.StylesheetHelpers;
 
-namespace Content.Omu.Client.Billiards.UI;
+namespace Content.Client._Omu.Billiards.UI;
 
 [CommonSheetlet]
 public sealed class BilliardsSheetlet : Sheetlet<PalettedStylesheet>

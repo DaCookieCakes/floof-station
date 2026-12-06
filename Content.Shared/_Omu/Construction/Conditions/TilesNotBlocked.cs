@@ -5,7 +5,7 @@ using Content.Shared.Construction.Conditions;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
 
-namespace Content.Omu.Shared.Construction.Conditions;
+namespace Content.Shared._Omu.Construction.Conditions;
 
 [UsedImplicitly]
 [DataDefinition]

@@ -3,8 +3,8 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
-                      xmlns:ui="clr-namespace:Content.Omu.Client.Billiards.UI"
-                      x:Class="Content.Omu.Client.Billiards.UI.BilliardsWindow"
+                      xmlns:ui="clr-namespace:Content.Client._Omu.Billiards.UI"
+                      x:Class="Content.Client._Omu.Billiards.UI.BilliardsWindow"
                       Title="{Loc 'billiards-window-title'}"
                       Resizable="False">
     <Control Margin="8">

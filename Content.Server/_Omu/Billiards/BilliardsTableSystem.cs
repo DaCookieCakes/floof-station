@@ -2,9 +2,9 @@
 
 using System.Linq;
 using System.Numerics;
-using Content.Omu.Shared.Billiards;
+using Content.Shared._Omu.Billiards;
 
-namespace Content.Omu.Server.Billiards;
+namespace Content.Server._Omu.Billiards;
 
 public sealed class BilliardsTableSystem : SharedBilliardsTableSystem
 {

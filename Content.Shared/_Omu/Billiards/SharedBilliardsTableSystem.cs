@@ -11,17 +11,17 @@ using Content.Shared.SSDIndicator;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
-namespace Content.Omu.Shared.Billiards;
+namespace Content.Shared._Omu.Billiards;
 
-public abstract class SharedBilliardsTableSystem : EntitySystem
+public abstract partial class SharedBilliardsTableSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedUserInterfaceSystem UserInterface = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedUserInterfaceSystem UserInterface = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     public const float MinShotPower = 0.03f;
 

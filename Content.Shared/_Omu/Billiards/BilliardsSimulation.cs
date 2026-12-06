@@ -2,7 +2,7 @@
 
 using System.Numerics;
 
-namespace Content.Omu.Shared.Billiards;
+namespace Content.Shared._Omu.Billiards;
 
 public sealed class BilliardsSimulation
 {

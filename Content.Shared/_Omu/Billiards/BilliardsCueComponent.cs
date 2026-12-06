@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-namespace Content.Omu.Shared.Billiards;
+namespace Content.Shared._Omu.Billiards;
 
 [RegisterComponent]
 public sealed partial class BilliardsCueComponent : Component;

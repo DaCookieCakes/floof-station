@@ -2,10 +2,10 @@
 
 using System.Linq;
 using Content.Client.UserInterface;
-using Content.Omu.Shared.Billiards;
+using Content.Shared._Omu.Billiards;
 using Robust.Client.UserInterface;
 
-namespace Content.Omu.Client.Billiards.UI;
+namespace Content.Client._Omu.Billiards.UI;
 
 public sealed class BilliardsBoundUserInterface(EntityUid owner, Enum uiKey)
     : BoundUserInterface(owner, uiKey), IBuiPreTickUpdate

@@ -2,7 +2,7 @@
 
 using System.Numerics;
 using Content.Client.UserInterface.Systems;
-using Content.Omu.Shared.Billiards;
+using Content.Shared._Omu.Billiards;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -10,9 +10,9 @@ using Robust.Shared.Input;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Omu.Client.Billiards.UI;
+namespace Content.Client._Omu.Billiards.UI;
 
-public sealed class BilliardsTableControl : Control
+public sealed partial class BilliardsTableControl : Control
 {
     public const float PixelsPerUnit = 240f;
 
@@ -27,8 +27,8 @@ public sealed class BilliardsTableControl : Control
     private static readonly Vector2 Extent =
         new Vector2(BilliardsSimulation.Length, BilliardsSimulation.Width) + new Vector2(Gutter * 2f);
 
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly BilliardsTableSystem _billiards;
     private readonly ProgressColorSystem _progressColor;

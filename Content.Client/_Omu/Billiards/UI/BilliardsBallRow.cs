@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
-using Content.Omu.Shared.Billiards;
+using Content.Shared._Omu.Billiards;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
 
-namespace Content.Omu.Client.Billiards.UI;
+namespace Content.Client._Omu.Billiards.UI;
 
-public sealed class BilliardsBallRow : Control
+public sealed partial class BilliardsBallRow : Control
 {
     private const float Radius = BilliardsSimulation.BallRadius;
 
     private static readonly ProtoId<ShaderPrototype> Shader = "BilliardsBalls";
     private static readonly Vector2 Hidden = new(-10f, -10f);
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly ShaderInstance _shader;
     private readonly Vector2[] _balls = new Vector2[BilliardsSimulation.BallCount];
