@@ -11,6 +11,9 @@
       DrinkIcedTeaCan: 2
       DrinkSolDryCan: 2
       DrinkFourteenLokoCan: 2
+      DrinkGatorAidCan: 2 # Floof
+      DrinkNNNCan: 2 # Floof
+      DrinkBoykisserEnergy: 2 # Floof
     contrabandInventory:
       DrinkSpaceMountainWindBottleFull: 2
       DrinkSpaceUpBottleFull: 2

@@ -46,6 +46,18 @@
   name: bed
   description: This is used to lie in, sleep in or strap on. Resting here provides extremely slow healing.
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/Bed.rsi # Floof - flooding
+      state: mask # Floof - flooding
+    surface: 0.33 # Floof - flooding
+  # Floof Section - Directional Beds
+  - type: Transform
+    noRot: false
+  - type: Strap
+    modifyBuckleDrawDepth: false
+  - type: DirectionalBed
+  # Floof Section End
   - type: Destructible
     thresholds:
     - trigger: &DamageFurnitureNormal
@@ -67,6 +79,11 @@
   name: medical bed
   description: A hospital bed for patients to recover in. Resting here provides fairly slow healing.
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/MedicalBed.rsi # Floof - flooding
+      state: mask # Floof - flooding
+    surface: 0.34 # Floof - flooding
   - type: Sprite
     state: bed-MED
   - type: HealOnBuckle
@@ -89,6 +106,11 @@
   name: dog bed
   description: A comfy-looking dog bed. You can even strap your pet in, in case the gravity turns off.
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/DogBed.rsi # Floof - flooding
+      state: mask # Floof - flooding
+    surface: 0.18 # Floof - flooding
   - type: Sprite
     state: dogbed
   - type: Strap
@@ -136,6 +158,13 @@
   - type: Sprite
     sprite: Structures/Web/bed.rsi
     state: icon
+  # Floof Section - Directional Beds
+  - type: Transform
+    noRot: false
+  - type: Strap
+    modifyBuckleDrawDepth: false
+  - type: DirectionalBed
+  # Floof Section End
   - type: Destructible
     thresholds:
     - trigger: *DamageFurnitureNormal
@@ -156,8 +185,20 @@
   name: psychologist bed
   description: An upholstered bed for the psychological care of patients.
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/PsychBed.rsi # Floof - flooding
+      state: mask # Floof - flooding
+    surface: 0.48 # Floof - flooding
   - type: Sprite
     state: psychbed
+  # Floof Section - Directional Beds
+  - type: Transform
+    noRot: false
+  - type: Strap
+    modifyBuckleDrawDepth: false
+  - type: DirectionalBed
+  # Floof Section End
   - type: HealOnBuckle
     damage:
       types:
