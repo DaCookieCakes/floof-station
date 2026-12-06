@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client.Stealth;
+using Content.Shared.Stealth;
 using Content.Shared._DV.Overlays.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
@@ -176,7 +176,7 @@ public sealed partial class SharkVisionOverlay : Overlay
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        return sprite.Visible && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) ||
+        return sprite.Visible && (!_entity.TryGetComponent(uid, out InStealthComponent? stealth) ||
                                   _stealth.GetVisibility(uid, stealth) > 0.5f);
     }
 

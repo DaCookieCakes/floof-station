@@ -90,7 +90,7 @@ public sealed partial class IdLockSystem : EntitySystem
         var user = args.User;
         AlternativeVerb verb = new()
         {
-            Act = locked ? () => TryUnlock(ent, id, user) : () => TryLock(ent, id, user),
+            Act = locked ? () => TryUnlock(ent, id.Value, user) : () => TryLock(ent, id.Value, user),
             Text = Loc.GetString(locked ? "id-lock-verb-unlock" : "id-lock-verb-lock"),
             Icon = new SpriteSpecifier.Texture(new(locked
                 ? "/Textures/Interface/VerbIcons/unlock.svg.192dpi.png"
@@ -104,7 +104,7 @@ public sealed partial class IdLockSystem : EntitySystem
         {
             var verb2 = new AlternativeVerb
             {
-                Act = () => TryReEngage(ent, id, user),
+                Act = () => TryReEngage(ent, id.Value, user),
                 Text = Loc.GetString("id-lock-verb-reengage"),
                 Priority = -2,
                 Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/lock.svg.192dpi.png"))
