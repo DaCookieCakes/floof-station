@@ -1,0 +1,30 @@
+- type: seafloorTerrain
+  id: Mooring
+  pois:
+  - min: 1
+    max: 2
+    minDistance: 600
+    maxDistance: 1500
+    clearance: 600
+    label: sonar-poi-abyss
+    surface: !type:RandomStencilSurfaceModifier
+      stencils:
+      - SeafloorRift1
+      - SeafloorRift2
+      - SeafloorRift3
+      - SeafloorRift4
+      - SeafloorRift5
+      - SeafloorRift6
+      - SeafloorRift7
+      - SeafloorRift8
+      - SeafloorRift9
+      - SeafloorRift10
+      - SeafloorRift11
+      - SeafloorRift12
+  - min: 6
+    max: 6
+    minDistance: 300
+    maxDistance: 1800
+    clearance: 250
+    surface: !type:PadSurfaceModifier
+      radius: 24

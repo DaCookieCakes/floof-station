@@ -1,0 +1,9 @@
+- type: consentToggle
+  id: Watersports
+  name: consent-toggle-watersports
+  description: consent-toggle-watersports-desc
+
+- type: consentToggle
+  id: CanSmellLewdScents
+  name: consent-toggle-can-smell-lewd-scents
+  description: consent-toggle-can-smell-lewd-scents-desc

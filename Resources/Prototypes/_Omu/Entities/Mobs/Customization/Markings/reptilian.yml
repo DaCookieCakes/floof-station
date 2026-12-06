@@ -1,0 +1,62 @@
+- type: marking
+  id: LizardFrillsDoomed
+  bodyPart: HeadSide
+  groupWhitelist: [Reptilian] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_side_markings.rsi
+    state: doomed_frills
+
+- type: marking
+  id: LizardAntennaeDoomed
+  bodyPart: HeadTop
+  groupWhitelist: [Reptilian] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
+    state: doomed_antennae
+  - sprite: _Omu/Mobs/Customization/Reptilian/head_top_markings.rsi
+    state: doomed_antennae_1
+
+
+- type: marking
+  id: LizardBugEyesFace
+  bodyPart: OverEyes  # Face markings render OVER glasses # Floof - marking format
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # most species have eyes in the same place # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/face_markings.rsi
+    state: bug_eyes
+
+- type: marking
+  id: LizardBugEyesHead
+  bodyPart: Head  # Head markings appear UNDER glasses
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # most species have eyes in the same place # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/face_markings.rsi
+    state: bug_eyes
+
+- type: marking
+  id: LizardSnoutRoundNoggin
+  bodyPart: Snout
+  groupWhitelist: [Reptilian] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/snout_markings.rsi
+    state: round_noggin
+  - sprite: _Omu/Mobs/Customization/Reptilian/snout_markings.rsi
+    state: round_noggin_1
+
+- type: marking
+  id: LizardJaggedTeeth
+  bodyPart: SnoutCover # drawn on the snout layer so it hides with the snout under helmets # Floof - marking format
+  groupWhitelist: [Reptilian] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/face_markings.rsi
+    state: jagged_teeth
+
+- type: marking
+  id: LizardTailKrillion
+  bodyPart: Tail
+  groupWhitelist: [Reptilian] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_64x32.rsi
+    state: krillion_tail
+  - sprite: _Omu/Mobs/Customization/Reptilian/tail_markings_64x32.rsi
+    state: krillion_tail_1
