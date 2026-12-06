@@ -325,7 +325,7 @@ public sealed partial class BilliardsTableControl : Control
         var shader = _prototype.Index(Shader).InstanceUnique();
         shader.SetParameter("origin", Origin);
         shader.SetParameter("extent", Extent);
-        shader.SetParameter("flipped", 1f);
+        shader.SetParameter("flipped", 0f); // Floof
         shader.SetParameter("stage", 1f);
         shader.SetParameter("background", background ? 1f : 0f);
         return shader;
