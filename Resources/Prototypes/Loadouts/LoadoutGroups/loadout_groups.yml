@@ -112,7 +112,7 @@
   - ClothingNeckTransPin
   - ClothingNeckAutismPin
   - ClothingNeckGoldAutismPin
-  - TowelColorWhite
+  #- TowelColorWhite # FLOOF
 
 - type: loadoutGroup
   id: AssistiveItems
