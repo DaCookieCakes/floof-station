@@ -64,4 +64,16 @@ public sealed partial class BodyFluidProducerComponent : Component
     /// </summary>
     [DataField, AutoPausedField, Access(typeof(BodyFluidProducerSystem))]
     public TimeSpan NextGrowth = TimeSpan.Zero;
+
+    /// <summary>
+    ///     A temporary multiplier on <see cref="QuantityPerUpdate"/>.
+    /// </summary>
+    [DataField, AutoNetworkedField, Access(typeof(BodyFluidProducerSystem))]
+    public float RateModifier = 1f;
+
+    /// <summary>
+    ///     When to stop applying the <see cref="RateModifier"/>.
+    /// </summary>
+    [DataField, AutoNetworkedField, AutoPausedField, Access(typeof(BodyFluidProducerSystem))]
+    public TimeSpan RateModifierEnd = TimeSpan.Zero;
 }
