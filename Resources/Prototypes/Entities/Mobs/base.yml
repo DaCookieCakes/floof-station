@@ -201,7 +201,9 @@
   abstract: true
   components:
   - type: AtmosExposed
+    exposedArea: 1 # FLOOF - ~150 W/K to the air, matching the old atmos transfer rate
   - type: Temperature
+    specificHeat: 42 # FLOOF - restore pre-#42785 heat capacity so regulation/sweating/fire/reagents keep their old K/s
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0

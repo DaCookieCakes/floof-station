@@ -47,7 +47,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/overcoat.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -65,7 +66,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/leatherjacket.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -83,7 +85,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunwindbreaker.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -104,7 +107,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/repcoat.rsi
   - type: TemperatureProtection
-    coefficient: 0.4
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -117,7 +121,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cjrobe.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -130,7 +135,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunovercoat.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatRndMysta]
@@ -156,7 +162,8 @@
         Heat: 0.75
   - type: AllowSuitStorage
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -179,7 +186,8 @@
 #        Soul: 0.60 Floof - we don't have this damage type, enable when we do
   - type: AllowSuitStorage
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -192,7 +200,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/navalcoat.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -205,7 +214,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/duster.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -354,7 +364,8 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/paramedic.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatParamedicJacket]

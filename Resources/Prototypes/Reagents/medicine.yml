@@ -189,12 +189,12 @@
     Bloodstream:
       effects:
       - !type:AdjustTemperature
-        amount: 60000 # Heats you up as it metabolizes necessitating constant cooling.
+        amount: 840 # FLOOF - scaled for specificHeat 42, still heats you as it metabolizes (upstream: 60000)
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
           # taken from tg, must be below freezing.
-          max: 273.15
+          max: 213 # FLOOF - pre-#42785 value (upstream: 273.15)
         damage:
         # todo scale with temp like SS13
           Airloss: -3
@@ -216,7 +216,7 @@
         - !type:HealthChange
           conditions:
           - !type:TemperatureCondition
-            max: 273.15
+            max: 213 # FLOOF - pre-#42785 value (upstream: 273.15)
           damage:
             types:
              Cellular: -2
@@ -522,12 +522,12 @@
         conditions:
         - !type:TemperatureCondition
           max: 306.15
-        amount: 1000000 # thermal energy, not temperature!
+        amount: 100000 # FLOOF - pre-#42785 value (upstream: 1000000)
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
           min: 306.15
-        amount: -1000000
+        amount: -10000 # FLOOF - pre-#42785 value (upstream: -1000000)
       - !type:PopupMessage
         type: Local
         visualType: Medium
@@ -1390,13 +1390,13 @@
     Bloodstream:
       effects:
         - !type:AdjustTemperature
-         amount: 80000
+         amount: 1120 # FLOOF - scaled for specificHeat 42 (upstream: 80000)
         - !type:ReduceRotting
           seconds: 20
           conditions:
           #Patient must be dead and in a cryo tube (or something cold)
           - !type:TemperatureCondition
-            max: 273.15
+            max: 150 # FLOOF - pre-#45948 value (upstream: 273.15)
           - !type:MobStateCondition
             mobstate: Dead
 
@@ -1413,11 +1413,11 @@
     Bloodstream:
       effects:
       - !type:AdjustTemperature
-        amount: 60000 # Heats you up as it metabolizes necessitating constant cooling.
+        amount: 840 # FLOOF - scaled for specificHeat 42, still heats you as it metabolizes (upstream: 60000)
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 273.15
+          max: 213 # FLOOF - pre-#42785 value (upstream: 273.15)
         damage:
           Brute: -3
           Burn: -3
@@ -1435,11 +1435,11 @@
     Bloodstream:
       effects:
       - !type:AdjustTemperature
-        amount: 80000
+        amount: 1120 # FLOOF - scaled for specificHeat 42 (upstream: 80000)
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 273.15
+          max: 213 # FLOOF - pre-#45948 value (upstream: 273.15)
         damage:
           Burn: -6
 
@@ -1628,7 +1628,7 @@
         messages: [ "ignis-inside-effect-light" ]
         probability: 0.1
       - !type:AdjustTemperature
-        amount: 100000
+        amount: 1400 # FLOOF - scaled for specificHeat 42 (upstream: 100000)
         conditions:
         - !type:ReagentCondition
           reagent: Ignisol
@@ -1636,7 +1636,7 @@
         - !type:TemperatureCondition
           max: 313.15
       - !type:AdjustTemperature
-        amount: 250000
+        amount: 3500 # FLOOF - scaled for specificHeat 42 (upstream: 250000)
         conditions:
         - !type:ReagentCondition
           reagent: Ignisol

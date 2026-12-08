@@ -16,7 +16,8 @@
         Piercing: 0.8
         Heat: 0.8
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.3
 
 - type: entity
   parent: ClothingOuterStorageFoldableBase

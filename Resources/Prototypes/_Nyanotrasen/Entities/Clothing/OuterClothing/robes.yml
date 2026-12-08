@@ -9,7 +9,8 @@
   - type: Clothing
     sprite: Nyanotrasen/Clothing/OuterClothing/Robes/brown.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.2
 
 - type: entity
   parent: ClothingOuterStorageBase
@@ -22,5 +23,6 @@
   - type: Clothing
     sprite: Nyanotrasen/Clothing/OuterClothing/Robes/techpriest.rsi
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.2
 

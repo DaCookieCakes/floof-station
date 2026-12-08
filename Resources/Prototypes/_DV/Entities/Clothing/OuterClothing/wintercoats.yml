@@ -9,5 +9,6 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/WinterCoats/cap_armored_winter_coat.rsi
   - type: TemperatureProtection # Doesn't inherit ClothingOuterWinterCoat because we don't want pockets on this
-    coefficient: 0.5
+    heatingCoefficient: 1.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
 

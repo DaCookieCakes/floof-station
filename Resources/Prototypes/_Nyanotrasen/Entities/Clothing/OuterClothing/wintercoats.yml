@@ -9,5 +9,6 @@
     - type: Clothing
       sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/hyenh.rsi
     - type: TemperatureProtection
-      coefficient: 0.5
+      heatingCoefficient: 1.0 # FLOOF - original DeltaV values
+      coolingCoefficient: 0.1
 
