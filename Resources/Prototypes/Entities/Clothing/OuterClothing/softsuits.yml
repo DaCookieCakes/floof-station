@@ -41,6 +41,9 @@
   name: emergency pressure suit
   description: This bulky, uninsulated pressure suit was clearly not meant for extended use in outer space, despite NanoTrasen's claims that it passes corporate regulations.
   components:
+  - type: TemperatureProtection # FLOOF - restore separate heating/cooling coefficients
+    heatingCoefficient: 0.75
+    coolingCoefficient: 0.5
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/eva_emergency.rsi
   - type: Clothing
@@ -64,6 +67,9 @@
   name: prisoner pressure suit
   description: An emergency pressure suit meant for prisoners. It's not fully rated for extended use in outer space, but some wardens consider the lack of thermal insulation a feature.
   components:
+  - type: TemperatureProtection # FLOOF - restore separate heating/cooling coefficients
+    heatingCoefficient: 0.75
+    coolingCoefficient: 0.5
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/eva_prisoner.rsi
   - type: Clothing

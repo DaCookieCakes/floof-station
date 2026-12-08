@@ -183,7 +183,8 @@
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
   - type: TemperatureProtection
-    coefficient: 0.5
+    heatingCoefficient: 0.1 # FLOOF - original DeltaV values
+    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:

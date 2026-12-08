@@ -36,6 +36,9 @@
   parent: [ TemperatureProtectionMinimal, ClothingNeckBase ]
   id: ClothingScarfBase
   components:
+  - type: TemperatureProtection # FLOOF - restore separate heating/cooling coefficients
+    heatingCoefficient: 1.025
+    coolingCoefficient: 0.5
   - type: Tag
     tags:
     - Scarf

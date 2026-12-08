@@ -330,7 +330,7 @@
         time: 12.5 # ~1 minute per 5u
         type: Add
       - !type:AdjustTemperature
-        amount: 10000 # thermal energy, not temperature
+        amount: 140 # FLOOF - scaled for specificHeat 42 (upstream: 10000)
         conditions:
         - !type:TemperatureCondition
           max: 313.15

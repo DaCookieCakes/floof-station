@@ -175,4 +175,4 @@
     - GalacticCommon
     - Carptongue
   - type: TemperatureProtection
-    coefficient: 0.9
+    coolingCoefficient: 0.9
