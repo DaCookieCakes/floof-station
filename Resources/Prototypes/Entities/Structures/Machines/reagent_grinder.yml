@@ -55,7 +55,7 @@
     sprite: Structures/Machines/grinder.rsi
     drawdepth: LargeObjects
     snapCardinals: true
-    offset: "0.0,0.1"
+    offset: -0.02,0.4 # FLOOF: "0.0,0.1"
     layers:
     - map: [ "grinder" ]
       state: "grinder_empty"
