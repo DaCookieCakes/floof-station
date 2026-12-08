@@ -14,16 +14,28 @@ public sealed partial class BodyFluidProducerSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<BodyFluidProducerComponent, MapInitEvent>(OnMapInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, BodyFluidProducerComponent component, MapInitEvent args)
     {
         component.NextGrowth = _timing.CurTime + component.GrowthDelay;
+    }
+
+    /// <summary>
+    ///     The current production multiplier.
+    /// </summary>
+    public float GetRateModifier(Entity<BodyFluidProducerComponent> ent)
+    {
+        return _timing.CurTime < ent.Comp.RateModifierEnd ? ent.Comp.RateModifier : 1f;
+    }
+
+    /// <summary>
+    ///     Sets a production multiplier that lasts for <paramref name="duration"/> from now.
+    /// </summary>
+    public void SetRateModifier(Entity<BodyFluidProducerComponent> ent, float modifier, TimeSpan duration)
+    {
+        ent.Comp.RateModifier = MathF.Max(0f, modifier);
+        ent.Comp.RateModifierEnd = _timing.CurTime + duration;
+        Dirty(ent);
     }
 
     public override void Update(float frameTime)
@@ -62,13 +74,16 @@ public sealed partial class BodyFluidProducerSystem : EntitySystem
             if (_satiation.IsValueInRange(entity, SatiationSystem.Thirst, below: comp.MinHungerThreshold))
                 continue;
 
-            _solutionContainerSystem.TryAddReagent(comp.Solution.Value, comp.ReagentId, comp.QuantityPerUpdate,
-                out var quantity);
+            var toAdd = comp.QuantityPerUpdate * GetRateModifier((uid, comp));
+            if (toAdd <= 0)
+                continue;
+
+            _solutionContainerSystem.TryAddReagent(comp.Solution.Value, comp.ReagentId, toAdd, out var quantity);
             
             if (quantity == 0)
                 continue;
             _satiation.ModifyValue(entity,SatiationSystem.Hunger, -comp.HungerUsage * quantity.Float());
-            _satiation.ModifyValue(entity,SatiationSystem.Thirst, -comp.HungerUsage * quantity.Float());
+            _satiation.ModifyValue(entity,SatiationSystem.Thirst, -comp.ThirstUsage * quantity.Float());
             
         }
     }
