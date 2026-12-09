@@ -1235,3 +1235,10 @@ Entries:
   id: 148
   time: '2026-12-09T00:31:19.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/460
+- author: DaCookieCakes
+  changes:
+    - type: Add
+      message: Added holiday lights and wreaths.
+  id: 149
+  time: '2026-12-09T18:49:48.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/463
