@@ -1,0 +1,24 @@
+- type: marking
+  id: FaceEyebrowsOver
+  bodyPart: OverEyes
+  groupWhitelist: [Human,Slime,Reptilian,Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#242424"
+  sprites:
+  - sprite: Mobs/Customization/face.rsi
+    state: eyebrows
+
+- type: marking
+  id: FaceHoodedEyes
+  bodyPart: OverEyes
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy]
+  sprites:
+  - sprite: _Floof/Mobs/Customization/hooded_eyes.rsi
+    state: iris
+  - sprite: _Floof/Mobs/Customization/hooded_eyes.rsi
+    state: pupil
+  - sprite: _Floof/Mobs/Customization/hooded_eyes.rsi
+    state: lid

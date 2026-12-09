@@ -14,6 +14,21 @@
   - type: FlavorProfile #yes not every peice of clothing is edible, but this way every edible piece of clothing should have the flavor without me having to track down what specific clothing can and cannot be eaten.
     flavors:
     - fiber
+  - type: EmitSoundOnPickup # Euphoria - Bring back interaction SFX from EE
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_pickup.ogg
+      params:
+        volume: -4
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_drop.ogg
+      params:
+        volume: -4
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_drop.ogg
+      params:
+        volume: -4
 
 - type: entity
   abstract: true
@@ -27,6 +42,23 @@
   id: AllowSuitStorageClothing
   components:
   - type: AllowSuitStorage
+  - type: EmitSoundOnPickup # Euphoria - Bring back interaction SFX from EE
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_pickup.ogg
+      params:
+        volume: -4
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_drop.ogg
+      params:
+        volume: -4
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_EE/Items/Handling/cloth_drop.ogg
+      params:
+        volume: -4
+
+
 
 - type: entity
   abstract: true
@@ -76,25 +108,29 @@
   id: TemperatureProtectionMinimal # Really light jackets and hoods.
   components:
   - type: TemperatureProtection
-    coefficient: 0.8
+    heatingCoefficient: 0.8 # FLOOF - split from single coefficient
+    coolingCoefficient: 0.8
 
 - type: entity
   abstract: true
   id: TemperatureProtection # Winter coats and environmentally sealed helmets
   components:
   - type: TemperatureProtection
-    coefficient: 0.6
+    heatingCoefficient: 0.6 # FLOOF - split from single coefficient
+    coolingCoefficient: 0.6
 
 - type: entity
   abstract: true
   id: TemperatureProtectionGood # EVA suits and basic hardsuits
   components:
   - type: TemperatureProtection
-    coefficient: 0.05
+    heatingCoefficient: 0.05 # FLOOF - split from single coefficient
+    coolingCoefficient: 0.05
 
 - type: entity
   abstract: true
   id: TemperatureProtectionGreat # Fire-retardant suits
   components:
   - type: TemperatureProtection
-    coefficient: 0.01
+    heatingCoefficient: 0.01 # FLOOF - split from single coefficient
+    coolingCoefficient: 0.01

@@ -14,6 +14,12 @@ public record struct BeforeHeatExchangeEvent() : IInventoryRelayEvent
     /// A multiplicative modifier for heat transfers on the entity this event is being raised to.
     /// </summary>
     public float HeatTransferModifier = 1f;
+
+    /// <summary>
+    /// FLOOF - True if this exchange raises the entity's temperature, false if it lowers it.
+    /// Lets protection apply separate heating and cooling coefficients.
+    /// </summary>
+    public bool Heating;
 }
 
 /// <summary>

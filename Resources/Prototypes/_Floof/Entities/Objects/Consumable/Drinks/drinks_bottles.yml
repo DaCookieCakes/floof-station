@@ -1,0 +1,33 @@
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottleGlassBaseFull]
+  id: DrinkAnisetteBottleFull
+  name: anisette bottle
+  description: Liquor made of anise and sugar, typically used as a sweeter form of absinthe.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Anisette
+        Quantity: 120
+  - type: Label
+    localizedLabel: reagent-name-anisette
+  - type: Sprite
+    sprite: _Floof/Objects/Consumable/Drinks/anisettebottle.rsi
+  - type: Sealable
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottleGlassBaseFull]
+  id: DrinkCumBottleFull
+  name: bottle'o'cum
+  description: Straight nard nectar. Ethically sourced.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cum
+        Quantity: 120
+  - type: Label
+    localizedLabel: reagent-name-cum
+  - type: Sprite
+    sprite: _Floof/Objects/Consumable/Drinks/bottleocum.rsi
+  - type: Sealable
