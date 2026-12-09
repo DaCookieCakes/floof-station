@@ -78,6 +78,7 @@
     bodyType: KinematicController
   - type: Vehicle
     requiresHands: false # you use your feet!
+  - type: SpookyMovable # Floof
   - type: MovementSpeedModifier
     baseAcceleration: 2
     baseFriction: 2
