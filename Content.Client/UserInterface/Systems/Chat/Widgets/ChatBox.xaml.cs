@@ -64,7 +64,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         ChatInput.Input.OnTextChanged += OnTextChanged;
         // ChatInput.Input.OnFocusEnter += OnFocusEnter;
         // ChatInput.Input.OnFocusExit += OnFocusExit;
-        _cfg.OnCVarValueChanged += OnConfigUpdated; 
+        _cfg.OnCVarValueChanged += OnConfigUpdated;
         // Wayfarer - Multiline chatbox
         ChatInput.ChannelSelector.OnChannelSelect += OnChannelSelect;
         ChatInput.FilterButton.Popup.OnChannelFilter += OnChannelFilter;
