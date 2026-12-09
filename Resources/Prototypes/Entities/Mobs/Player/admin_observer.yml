@@ -142,6 +142,10 @@
   components:
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.SolarControlConsoleUiKey.Key }
+  - type: Sprite
+    sprite: Interface/Actions/actions_admin.rsi
+    layers:
+    - state: solar_interface
 
 - type: entity
   parent: BaseAGhostAction
@@ -187,6 +191,10 @@
   components:
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.CargoConsoleUiKey.Orders }
+  - type: Sprite
+    sprite: Interface/Actions/actions_admin.rsi
+    layers:
+    - state: cargo_interface
 
 - type: entity
   parent: BaseAGhostAction
