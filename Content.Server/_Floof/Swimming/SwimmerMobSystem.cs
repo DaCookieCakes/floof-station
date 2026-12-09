@@ -9,6 +9,7 @@ using Content.Shared._Floof.Flooding;
 using Content.Shared._Floof.Ocean;
 using Content.Shared._Floof.Swimming;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -150,7 +151,7 @@ public sealed partial class SwimmerMobSystem : EntitySystem
         if (depth >= _extinguishDepth &&
             _flammableQuery.TryComp(uid, out var flammable) && flammable.OnFire &&
             solution.GetSolutionFlammability(_proto) <= 0)
-            _flammable.Extinguish(uid, flammable);
+            _flammable.TryExtinguish((uid, flammable));
 
         _reactive.DoEntityReaction(uid, solution.Clone().SplitSolution(FixedPoint2.New(_touchRate * depth)), ReactionMethod.Touch);
 
