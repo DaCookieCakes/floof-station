@@ -1265,3 +1265,12 @@ Entries:
   id: 152
   time: '2026-12-09T20:44:12.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/465
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: >-
+        The coffee maker no longer overfills pitchers, and brews keep their
+        quality when only part fits.
+  id: 153
+  time: '2026-12-09T21:22:18.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/466
