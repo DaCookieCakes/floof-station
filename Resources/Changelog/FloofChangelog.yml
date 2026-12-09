@@ -1256,3 +1256,12 @@ Entries:
   id: 151
   time: '2026-12-09T20:04:10.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/464
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        You can now bite through a leash attached to your collar, even when
+        cuffed and anchored.
+  id: 152
+  time: '2026-12-09T20:44:12.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/465
