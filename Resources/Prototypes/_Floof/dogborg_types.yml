@@ -10,7 +10,7 @@
   abstract: true
   dummyPrototype: DogBorgChassisSelectable
   typeCategory: dogborg
-  spriteRsi: _Floof/Mobs/Silicon/dogborg-chassis.rsi
+  spriteBodyRsi: _Floof/Mobs/Silicon/dogborg-chassis.rsi
   inventoryTemplateId: borgShort
   petSuccessString: petting-success-generic-cyborg
   petFailureString: petting-failure-generic-cyborg

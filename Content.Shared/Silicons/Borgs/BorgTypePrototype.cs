@@ -121,19 +121,16 @@ public sealed partial class BorgTypePrototype : IPrototype, IInheritingPrototype
     //
 
     /// <summary>
+    /// RSI containing the main borg body sprites
+    /// </summary>
+    [DataField]
+    public string SpriteBodyRsi { get; set; } = "Mobs/Silicon/Chassis/robot.rsi";
+
+    /// <summary>
     /// The sprite state for the main borg body.
     /// </summary>
     [DataField]
     public string SpriteBodyState { get; set; } = "robot";
-
-    // Floofstation - types with sprites outside the default borg RSI
-    /// <summary>
-    /// The RSI containing this type's sprite states. Used for the robotics console icon.
-    /// The chassis entity's own sprite must use the same RSI.
-    /// </summary>
-    [DataField]
-    public ResPath SpriteRsi { get; set; } = new("Mobs/Silicon/chassis.rsi");
-    // Floofstation end
 
     /// <summary>
     /// An optional movement sprite state for the main borg body.

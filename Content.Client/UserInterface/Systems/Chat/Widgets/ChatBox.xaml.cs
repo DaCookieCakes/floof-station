@@ -64,7 +64,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         ChatInput.Input.OnTextChanged += OnTextChanged;
         // ChatInput.Input.OnFocusEnter += OnFocusEnter;
         // ChatInput.Input.OnFocusExit += OnFocusExit;
-        _cfg.OnCVarValueChanged += OnConfigUpdated; 
+        _cfg.OnCVarValueChanged += OnConfigUpdated;
         // Wayfarer - Multiline chatbox
         ChatInput.ChannelSelector.OnChannelSelect += OnChannelSelect;
         ChatInput.FilterButton.Popup.OnChannelFilter += OnChannelFilter;
@@ -324,6 +324,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
             ChatInput.Input.ReleaseKeyboardFocus();
             // ChatInput.Input.Clear();
             ChatInput.Input.TextRope = new Rope.Leaf("");
+            _controller.UpdateSelectedChannel(this);
             args.Handle();
             return;
         }
