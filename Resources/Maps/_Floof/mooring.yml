@@ -417,12 +417,6 @@ entities:
       - -40,0
       - -56,-32
       - 8,-32
-      layers:
-      - !type:BiomeTileLayer
-        tile: FloorAsteroidSand
-        threshold: -1
-        noise:
-          seed: 0
       forcedMarkerLayers: []
     - type: Roof
       data: {}
