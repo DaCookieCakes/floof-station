@@ -10,6 +10,7 @@ using Content.Server.Preferences.Managers;
 using Content.Server.Roles.Jobs;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -78,7 +79,6 @@ namespace Content.Server.Ghost
         [Dependency] private NameModifierSystem _nameMod = default!;
         [Dependency] private GhostSpriteStateSystem _ghostState = default!;
         [Dependency] private IServerPreferencesManager _preferencesManager = default!; // DeltaV
-        [Dependency] private IAdminManager _admin = default!; // DeltaV
 
         [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
         [Dependency] private EntityQuery<FollowerComponent> _followerQuery = default!;
@@ -107,6 +107,7 @@ namespace Content.Server.Ghost
             SubscribeNetworkEvent<GhostnadoRequestEvent>(OnGhostnadoRequest);
             SubscribeNetworkEvent<WarpToRandomFollowedRequestEvent>(OnWarpToRandomFollowedRequest);
             SubscribeNetworkEvent<WarpToRandomRequestEvent>(OnWarpToRandomRequest);
+            SubscribeNetworkEvent<GhostChatWarpRequest>(OnGhostChatWarpRequest);
 
             SubscribeLocalEvent<GhostComponent, ToggleGhostHearingActionEvent>(OnGhostHearingAction);
             SubscribeLocalEvent<GhostComponent, InsertIntoEntityStorageAttemptEvent>(OnEntityStorageInsertAttempt);
@@ -279,6 +280,20 @@ namespace Content.Server.Ghost
 
             entity = sessionEntity;
             return true;
+        }
+
+        private void OnGhostChatWarpRequest(GhostChatWarpRequest msg, EntitySessionEventArgs args)
+        {
+            var warpEntity = msg.WarpEntity;
+            var warpTarget = GetEntity(warpEntity);
+
+            if (!CanGhostWarp(args.SenderSession, out var player))
+                return;
+
+            if (!CheckCanChatWarp(player, warpTarget))
+                return;
+
+            _follower.StartFollowingEntity(player, warpTarget);
         }
 
         private void OnGhostWarpsRequest(GhostWarpsRequestEvent msg, EntitySessionEventArgs args)
