@@ -1,3 +1,4 @@
+using Content.Server._Floof.Bank; // Floof - Bank
 using Content.Server._Floof.Persistence; // Floof - Persistence
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -289,7 +290,14 @@ namespace Content.Server.Preferences.Managers
             prefsData.Prefs = new PlayerPreferences(profiles, select ? slot : curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites); // Floof - select
 
             if (ShouldStorePrefs(session.Channel.AuthType))
+            {
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
+
+                // Floof Section - Bank
+                if (!curPrefs.Characters.ContainsKey(slot))
+                    _dependencies.Resolve<IEntityManager>().System<BankSystem>().SendBalances(session);
+                // Floof Section End - Bank
+            }
         }
 
         // Floof Section - Consent

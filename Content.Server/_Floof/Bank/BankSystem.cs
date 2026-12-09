@@ -59,7 +59,7 @@ public sealed partial class BankSystem : EntitySystem
     /// <summary>
     /// Sends the lobby the balances of all the player's slots, so it can show them without loading a character.
     /// </summary>
-    private async void SendBalances(ICommonSession session)
+    public async void SendBalances(ICommonSession session)
     {
         var balances = await _db.GetBankBalancesAsync(session.UserId, _cfg.GetCVar(CCVars.BankStartingBalance));
         if (session.Status == SessionStatus.Disconnected)
