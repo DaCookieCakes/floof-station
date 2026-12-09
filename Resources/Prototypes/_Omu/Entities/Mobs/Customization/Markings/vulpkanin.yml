@@ -1,0 +1,301 @@
+- type: marking
+  id: VulpDorsalFin
+  bodyPart: Chest # so that it correctly renders from behind + over clothes. # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin
+    layer: TailOversuit # Floof - marking format
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin_piercings
+    layer: TailOversuit # Floof - marking format
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin_piercings_1
+    layer: TailOversuit # Floof - marking format
+
+- type: marking
+  id: VulpDorsalFinUnder # Variant that renders below clothes/bags.
+  bodyPart: Chest
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin_piercings
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: dorsal_fin_piercings_1
+
+
+- type: marking
+  id: VulpThreeSpurs
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs
+
+- type: marking
+  id: VulpThreeSpursThick
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_thick
+
+- type: marking
+  id: VulpThreeSpursKnobby
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_knobby
+
+- type: marking
+  id: VulpThreeSpursMalformed
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_malformed
+
+- type: marking
+  id: VulpThreeSpursMissing
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_missing
+
+- type: marking
+  id: VulpThreeSpursRounded
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_rounded
+
+- type: marking
+  id: VulpThreeSpursThin
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: three_spurs_thin
+
+- type: marking
+  id: VulpTwoSpurs
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: two_spurs
+
+- type: marking
+  id: VulpTwoSpursMid
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: mid_two_spurs
+
+- type: marking
+  id: VulpTwoSpursTall
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: tall_two_spurs
+
+- type: marking
+  id: VulpSpurEarringsProximal
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_earrings_proximal_l
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_earrings_proximal_r
+
+- type: marking
+  id: VulpSpurEarringsDistal
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_earrings_distal_l
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_earrings_distal_r
+
+- type: marking
+  id: VulpSpurStripes
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_stripes
+
+- type: marking
+  id: VulpSpurScars
+  bodyPart: HeadTop # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_scars_l
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/head_top_markings.rsi
+    state: spur_scars_r
+
+- type: marking
+  id: VulpWedgeHead
+  bodyPart: Snout
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedge_head
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedge_nose_1
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedge_nose_2
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedge_nose_3
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi # Floof - saw markings
+    state: wedge_jaw # Floof - saw markings
+
+- type: marking
+  id: VulpWedgeHeadRounder
+  bodyPart: Snout
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedge_head_rounder
+
+- type: marking
+  id: VulpWedgeHeadLong
+  bodyPart: Snout
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedgehead_long
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedgehead_long_nose_1
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedgehead_long_nose_2
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: wedgehead_long_nose_3
+
+- type: marking
+  id: VulpSawTail
+  bodyPart: Tail
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: saw_tail
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: saw_tail_1
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: saw_tail_2
+
+- type: marking
+  id: VulpWedgeCheekScarLeft
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_cheek_scar_l
+
+- type: marking
+  id: VulpWedgeCheekScarRight
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_cheek_scar_r
+
+- type: marking
+  id: VulpWedgeForeheadScarLeft
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_forehead_scar_l
+
+- type: marking
+  id: VulpWedgeForeheadScarRight
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_forehead_scar_r
+
+- type: marking
+  id: VulpWedgeHighCheekScarLeft
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_hi_cheek_scar_l
+
+- type: marking
+  id: VulpWedgeHighCheekScarRight
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_hi_cheek_scar_r
+
+- type: marking
+  id: VulpWedgeJowlBackScarLeft
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_jowl_back_scar_l
+
+- type: marking
+  id: VulpWedgeJowlBackScarRight
+  bodyPart: SnoutCover # Floof - marking format
+  groupWhitelist: [Vulpkanin] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: wedge_jowl_back_scar_r
+
+- type: marking
+  id: VulpBigEyeLeft
+  bodyPart: OverEyes # Face markings render OVER glasses # Floof - marking format
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # most species have eyes in the same place # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_l
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_l_pupil
+
+
+- type: marking
+  id: VulpBigEyeRight
+  bodyPart: OverEyes # Floof - marking format
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_r
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_r_pupil
+
+- type: marking
+  id: VulpBigEyeLeftHead
+  bodyPart: Head # Head markings render UNDER glasses
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_l
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_l_pupil
+
+
+- type: marking
+  id: VulpBigEyeRightHead
+  bodyPart: Head
+  groupWhitelist: [Human, Reptilian, Slime, Arachnid, Shadekin, Vulpkanin, Rodentia, Feroxi, MarkingsGroupHarpy] # Floof - marking format
+  sprites:
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_r
+  - sprite: _Omu/Mobs/Customization/Vulpkanin/face_markings.rsi
+    state: big_eye_r_pupil

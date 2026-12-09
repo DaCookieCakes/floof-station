@@ -13,7 +13,7 @@
       limit: 3
       required: false
     enum.HumanoidVisualLayers.HeadTop:
-      limit: 1
+      limit: 5 # Floof - saw markings
       required: true
       default: [ VulpEar ]
     enum.HumanoidVisualLayers.Snout:
@@ -88,6 +88,7 @@
       Stomach: OrganVulpkaninStomach
       Liver: OrganVulpkaninLiver
       Kidneys: OrganVulpkaninKidneys
+      Bladder: OrganBladder # Floof - Bladder
   - type: HumanoidProfile
     species: Vulpkanin
   - type: Inventory
@@ -146,6 +147,9 @@
   id: MobVulpkanin
   name: Urist McArfArf
   components:
+  - type: TemperatureProtection # FLOOF - restore separate heating/cooling coefficients
+    heatingCoefficient: 1.2
+    coolingCoefficient: 0.3
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:
@@ -203,7 +207,15 @@
     sprite:
       sprite: Effects/creampie.rsi
       state: creampie_vulpkanin
-
+  # Starlight-start: Languages
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Canilunzt
+    understands:
+    - GalacticCommon
+    - Canilunzt
+  # Starlight-end
 - type: entity
   parent: OrganBaseOrganic
   id: OrganVulpkanin
