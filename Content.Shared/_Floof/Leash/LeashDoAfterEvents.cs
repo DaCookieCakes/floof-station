@@ -12,3 +12,8 @@ public sealed partial class LeashAttachDoAfterEvent : SimpleDoAfterEvent
 public sealed partial class LeashDetachDoAfterEvent : SimpleDoAfterEvent
 {
 }
+
+[Serializable, NetSerializable]
+public sealed partial class LeashBiteDoAfterEvent : SimpleDoAfterEvent
+{
+}

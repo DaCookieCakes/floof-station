@@ -17,6 +17,7 @@ public sealed partial class LeashSystem
 
         SubscribeLocalEvent<LeashAnchorComponent, LeashAttachDoAfterEvent>(OnAttachDoAfter);
         SubscribeLocalEvent<LeashedComponent, LeashDetachDoAfterEvent>(OnDetachDoAfter);
+        SubscribeLocalEvent<LeashedComponent, LeashBiteDoAfterEvent>(OnBiteDoAfter);
     }
 
     private void OnGetLeashedVerbs(Entity<LeashedComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
@@ -77,5 +78,17 @@ public sealed partial class LeashSystem
             return;
 
         RemoveLeash(ent!, leash);
+    }
+
+    private void OnBiteDoAfter(Entity<LeashedComponent> ent, ref LeashBiteDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || GetEntity(ent.Comp.Leash) is not { } leash)
+            return;
+
+        args.Handled = true;
+        RemoveLeash(ent!, leash);
+
+        if (_net.IsServer)
+            _popups.PopupEntity(Loc.GetString("leash-bite-free-popup", ("user", ent.Owner), ("leash", leash)), ent);
     }
 }

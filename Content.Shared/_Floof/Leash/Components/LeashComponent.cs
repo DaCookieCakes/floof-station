@@ -45,6 +45,9 @@ public sealed partial class LeashComponent : Component
     public TimeSpan SelfDetachDelay = TimeSpan.FromSeconds(8f);
 
     [DataField, AutoNetworkedField]
+    public TimeSpan BiteDelay = TimeSpan.FromSeconds(30f);
+
+    [DataField, AutoNetworkedField]
     public SpriteSpecifier? LeashSprite;
 
     [DataField, AutoNetworkedField]

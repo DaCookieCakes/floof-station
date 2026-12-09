@@ -7,6 +7,8 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
@@ -37,6 +39,8 @@ public sealed partial class LeashSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IngestionSystem _ingestion = default!;
 
     #region Lifecycle
 
@@ -147,6 +151,8 @@ public sealed partial class LeashSystem : EntitySystem
 
     private void OnGetEquipmentVerbs(Entity<LeashAnchorComponent> ent, ref GetVerbsEvent<EquipmentVerb> args)
     {
+        AddBiteLeashVerb(ent, ref args);
+
         if (!args.CanInteract
             || !TryGetLeashTarget(ent!, out var leashTarget)
             || !_interaction.InRangeUnobstructed(args.User, leashTarget) // Can't use CanAccess here since clothing
@@ -179,6 +185,24 @@ public sealed partial class LeashSystem : EntitySystem
             Act = () => TryUnleash((leashTarget, leashedComp), (leash, leashComp), user)
         };
         args.Verbs.Add(unleashVerb);
+    }
+
+    private void AddBiteLeashVerb(Entity<LeashAnchorComponent> ent, ref GetVerbsEvent<EquipmentVerb> args)
+    {
+        var user = args.User;
+        if (!TryGetLeashTarget(ent!, out var leashTarget)
+            || leashTarget != user
+            || !TryComp<LeashedComponent>(user, out var leashedComp)
+            || GetEntity(leashedComp.Anchor) != ent.Owner
+            || GetEntity(leashedComp.Leash) is not { } leash
+            || _xform.ContainsEntity(user, leash))
+            return;
+
+        args.Verbs.Add(new EquipmentVerb
+        {
+            Text = Loc.GetString("verb-bite-leash-text"),
+            Act = () => TryBiteLeash((user, leashedComp), user)
+        });
     }
 
     private bool OnRequestPullLeash(ICommonSession? session, EntityCoordinates targetCoords, EntityUid uid)
@@ -341,6 +365,34 @@ public sealed partial class LeashSystem : EntitySystem
             (string, object)[] locArgs = [("user", user), ("target", leashed.Owner), ("isSelf", user == leashed.Owner)];
             _popups.PopupEntity(Loc.GetString("leash-detaching-popup-self", locArgs), user, user);
             _popups.PopupEntity(Loc.GetString("leash-detaching-popup-others", locArgs), user, Filter.PvsExcept(user), true);
+        }
+
+        return result;
+    }
+
+    public bool TryBiteLeash(Entity<LeashedComponent?> leashed, EntityUid user)
+    {
+        if (user != leashed.Owner
+            || !Resolve(leashed, ref leashed.Comp, false)
+            || GetEntity(leashed.Comp.Leash) is not { } leash
+            || !TryComp<LeashComponent>(leash, out var leashComp)
+            || _mobState.IsIncapacitated(user)
+            || !_ingestion.HasMouthAvailable(user, user))
+            return false;
+
+        var doAfter = new DoAfterArgs(EntityManager, user, leashComp.BiteDelay, new LeashBiteDoAfterEvent(), leashed.Owner, leashed)
+        {
+            BreakOnDamage = true,
+            BreakOnMove = true,
+            BreakOnWeightlessMove = false,
+            RequireCanInteract = false
+        };
+
+        var result = _doAfters.TryStartDoAfter(doAfter);
+        if (result && _net.IsServer)
+        {
+            _popups.PopupEntity(Loc.GetString("leash-biting-popup-self", ("leash", leash)), user, user);
+            _popups.PopupEntity(Loc.GetString("leash-biting-popup-others", ("user", user), ("leash", leash)), user, Filter.PvsExcept(user), true);
         }
 
         return result;
