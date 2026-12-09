@@ -79,7 +79,6 @@ namespace Content.Server.Ghost
         [Dependency] private NameModifierSystem _nameMod = default!;
         [Dependency] private GhostSpriteStateSystem _ghostState = default!;
         [Dependency] private IServerPreferencesManager _preferencesManager = default!; // DeltaV
-        [Dependency] private IAdminManager _admin = default!; // DeltaV
 
         [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
         [Dependency] private EntityQuery<FollowerComponent> _followerQuery = default!;
