@@ -1249,3 +1249,10 @@ Entries:
   id: 150
   time: '2026-12-09T18:59:43.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/462
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Ghosts can now spook office chairs with Boo!
+  id: 151
+  time: '2026-12-09T20:04:10.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/464
