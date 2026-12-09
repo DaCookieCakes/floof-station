@@ -1242,3 +1242,10 @@ Entries:
   id: 149
   time: '2026-12-09T18:49:48.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/463
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: New characters now show their bank balance in the lobby.
+  id: 150
+  time: '2026-12-09T18:59:43.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/462
