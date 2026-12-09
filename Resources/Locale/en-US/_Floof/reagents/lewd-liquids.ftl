@@ -1,0 +1,19 @@
+reagent-name-cum = cum
+reagent-desc-cum = A sticky cloudy-white liquid.
+reagent-name-squirt = squirt
+reagent-desc-squirt = A slippery clear liquid.
+reagent-name-breast-milk = breast milk
+reagent-desc-breast-milk = An opaque white liquid produced by the mammary glads of your fellow co-workers.
+reagent-name-piss = piss
+reagent-desc-piss = A dirty yellow-tinted liquid that smells.
+
+reagent-name-testoste-go = testoste-go
+reagent-desc-testoste-go = A syrupy blue tonic that kicks certain glands into overdrive.
+reagent-name-shrinker = shrinker
+reagent-desc-shrinker = A thin pale-blue tonic that slows certain glands to a trickle.
+reagent-name-megamilk = megamilk max
+reagent-desc-megamilk = A syrupy pink tonic that kicks lactation into overdrive.
+reagent-name-breasts-b-gone = breasts-B-gone
+reagent-desc-breasts-b-gone = A thin dark-red tonic that slows lactation to a trickle.
+reagent-name-hucow-special = hucow special
+reagent-desc-hucow-special = A milk-like tonic that kicks lactation into overdrive, and makes you wetter than a leaking pipe.

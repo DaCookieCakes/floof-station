@@ -130,6 +130,7 @@
       Stomach: OrganMothStomach
       Liver: OrganMothLiver
       Kidneys: OrganMothKidneys
+      Bladder: OrganBladder # Floof - Bladder
   - type: HumanoidProfile
     species: Moth
 
@@ -179,7 +180,7 @@
       types:
         Heat: 2.5 # moths burn more easily
   - type: TemperatureDamage # Moths hate the heat and thrive in the cold.
-    heatDamageThreshold: 314.15
+    heatDamageThreshold: 320 # FLOOF - pre-#45205 value (upstream: 314.15)
     coldDamageThreshold: 230
     coldDamage:
       types:
@@ -192,6 +193,16 @@
       289: 0.9
       275: 0.8
       250: 0.7
+  # Starlight-start: Languages
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Moffic
+    understands:
+    - GalacticCommon
+    - Moffic
+  # Starlight-end
+  - type: Flight # FLOOF
 
 - type: entity
   parent: OrganBaseOrganic
@@ -319,6 +330,8 @@
       - ClothMade
       - Paper
       - Pill
+      - IceCream # FLOOF
+    isSpecialDigestibleExclusive: false # Floof
 
 - type: entity
   parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganMothInternal, OrganAnimalMetabolizer ]

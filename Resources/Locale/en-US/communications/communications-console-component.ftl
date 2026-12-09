@@ -29,6 +29,7 @@ comms-console-message-cannot-send = Communications temporarily disabled
 
 # Placeholder values
 comms-console-announcement-unknown-sender = Unknown
+comms-console-announcement-sent-by = Sent by
 
 # Comms console variant titles
 comms-console-announcement-title-station = Communications Console

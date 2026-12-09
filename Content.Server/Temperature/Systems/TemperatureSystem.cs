@@ -65,10 +65,9 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         if (transform.MapUid == null)
             return;
 
-        // TODO ATMOS: Atmos heat containers!!!
-        var atmosContainer = new HeatContainer(_atmosphere.GetHeatCapacity(args.GasMixture, false), args.GasMixture.Temperature);
-        ConductHeat(entity.AsNullable(), ref atmosContainer, args.DeltaTime, args.ConductivityMod);
-        args.GasMixture.Temperature = atmosContainer.Temperature;
+        // FLOOF - Conduct against the air's temperature without writing heat back into the gas mixture.
+        // Upstream exchanged heat both ways, so every thermoregulating mob acted as a heater and rooms drifted to body temperature.
+        ConductHeat(entity.AsNullable(), args.GasMixture.Temperature, args.DeltaTime, args.ConductivityMod);
     }
 
     private void OnInit(Entity<InternalTemperatureComponent> entity, ref MapInitEvent args)
@@ -89,7 +88,8 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
     private void OnBeforeHeatExchange(Entity<TemperatureProtectionComponent> entity, ref BeforeHeatExchangeEvent args)
     {
         // TODO: Proper coverage modifiers!!! This should be its own system which relays to inventory and then based on coverage spits out a modifier!
-        args.HeatTransferModifier *= entity.Comp.Coefficient;
+        // FLOOF - separate heating/cooling coefficients
+        args.HeatTransferModifier *= args.Heating ? entity.Comp.HeatingCoefficient : entity.Comp.CoolingCoefficient;
     }
 
     private void ChangeTemperatureOnCollide(Entity<ChangeTemperatureOnCollideComponent> ent, ref ProjectileHitEvent args)

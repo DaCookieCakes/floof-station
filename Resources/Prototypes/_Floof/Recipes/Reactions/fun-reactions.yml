@@ -1,0 +1,67 @@
+- type: reaction
+  id: ReactionTestosteGo
+  impact: Medium
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Cum:
+      amount: 1
+  products:
+      ReagentTestosteGo: 2
+
+- type: reaction
+  id: ReactionShrinker
+  impact: Medium
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Saline:
+      amount: 1
+  products:
+      ReagentShrinker: 2
+
+- type: reaction
+  id: ReactionMegaMilkMaxMilk
+  impact: Medium
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Milk:
+      amount: 1
+  products:
+      ReagentMegaMilkMax: 2
+
+- type: reaction
+  id: ReactionMegaMilkMaxMilkBreast
+  impact: Medium
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    MilkBreast:
+      amount: 1
+  products:
+      ReagentMegaMilkMax: 2
+
+- type: reaction
+  id: ReactionHucowSpecial
+  impact: Medium
+  minTemp: 370
+  reactants:
+    ReagentMegaMilkMax:
+      amount: 1
+    SpaceLube:
+      amount: 1
+  products:
+      ReagentHucowSpecial: 1
+
+- type: reaction
+  id: ReactionBreastsBGone
+  impact: Medium
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Ice:
+      amount: 1
+  products:
+      ReagentBreastsBGone: 2
+
