@@ -31,6 +31,9 @@
   name: coffee stirrer
   description: A tool for mixing coffee grounds.
   components:
+  - type: Construction # Floof
+    graph: CoffeeUtensils
+    node: stirrer
   - type: Item
     size: Small
     shape:
@@ -53,6 +56,9 @@
   name: coffee tamper
   description: A tool for pressing coffee grounds.
   components:
+  - type: Construction # Floof
+    graph: CoffeeUtensils
+    node: tamper
   - type: Item
     size: Normal
     inhandVisuals:
@@ -73,6 +79,9 @@
   name: coffee basket
   description: A basket for coffee grounds. Connects to the coffee machine.
   components:
+  - type: Construction # Floof
+    graph: CoffeeUtensils
+    node: basket
   - type: Solution
     id: basket
   - type: ExaminableSolution
