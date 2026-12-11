@@ -1274,3 +1274,10 @@ Entries:
   id: 153
   time: '2026-12-09T21:22:18.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/466
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: The coffee basket, stirrer and tamper can now be crafted from steel.
+  id: 154
+  time: '2026-12-11T16:03:10.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/467
