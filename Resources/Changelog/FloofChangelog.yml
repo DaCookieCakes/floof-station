@@ -1281,3 +1281,10 @@ Entries:
   id: 154
   time: '2026-12-11T16:03:10.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/467
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Coffee baskets no longer stay stirred or tamped when the grounds change.
+  id: 155
+  time: '2026-12-12T02:13:23.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/473
