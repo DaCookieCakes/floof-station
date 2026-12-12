@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Shared._Floof.Ocean.Terrain; // Floof - BiomeCliffs
 using Content.Shared.Maps;
 using Content.Shared.Parallax.Biomes.Layers;
 using Robust.Shared.Map;
@@ -15,6 +16,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     [Dependency] protected ITileDefinitionManager TileDefManager = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private BiomeCliffSystem _biomeCliffs = default!; // Floof - BiomeCliffs
 
     protected const byte ChunkSize = 8;
 
@@ -183,19 +185,29 @@ public abstract partial class SharedBiomeSystem : EntitySystem
         return true;
     }
 
+    // Floof Section - BiomeCliffs
+    public bool TryGetEntity(Vector2i indices, BiomeComponent component, Entity<MapGridComponent>? grid,
+        [NotNullWhen(true)] out string? entity)
+    {
+        return TryGetEntity(indices, component, grid, out entity, out _);
+    }
+    // Floof Section End
+
     /// <summary>
     /// Tries to get the relevant entity for this tile.
     /// </summary>
     public bool TryGetEntity(Vector2i indices, BiomeComponent component, Entity<MapGridComponent>? grid,
-        [NotNullWhen(true)] out string? entity)
+        [NotNullWhen(true)] out string? entity, out Angle rotation) // Floof - BiomeCliffs
     {
+        rotation = Angle.Zero; // Floof - BiomeCliffs
+
         if (!TryGetBiomeTile(indices, component.Layers, component.Seed, grid, out var tile))
         {
             entity = null;
             return false;
         }
 
-        return TryGetEntity(indices, component.Layers, tile.Value, component.Seed, grid, out entity);
+        return TryGetEntity(indices, component.Layers, tile.Value, component.Seed, grid, out entity, out rotation); // Floof - BiomeCliffs
     }
 
     /// <summary>
@@ -208,9 +220,18 @@ public abstract partial class SharedBiomeSystem : EntitySystem
         return TryGetEntity(indices, component, grid == null ? null : (grid.Owner, grid), out entity);
     }
 
+    // Floof Section - BiomeCliffs
     public bool TryGetEntity(Vector2i indices, List<IBiomeLayer> layers, Tile tileRef, int seed, Entity<MapGridComponent>? grid,
         [NotNullWhen(true)] out string? entity)
     {
+        return TryGetEntity(indices, layers, tileRef, seed, grid, out entity, out _);
+    }
+    // Floof Section End
+
+    public bool TryGetEntity(Vector2i indices, List<IBiomeLayer> layers, Tile tileRef, int seed, Entity<MapGridComponent>? grid,
+        [NotNullWhen(true)] out string? entity, out Angle rotation) // Floof - BiomeCliffs
+    {
+        rotation = Angle.Zero; // Floof - BiomeCliffs
         var tileId = TileDefManager[tileRef.TypeId].ID;
 
         for (var i = layers.Count - 1; i >= 0; i--)
@@ -243,13 +264,28 @@ public abstract partial class SharedBiomeSystem : EntitySystem
 
             if (layer is BiomeMetaLayer meta)
             {
-                if (TryGetEntity(indices, ProtoMan.Index<BiomeTemplatePrototype>(meta.Template).Layers, tileRef, seed, grid, out entity))
+                if (TryGetEntity(indices, ProtoMan.Index<BiomeTemplatePrototype>(meta.Template).Layers, tileRef, seed, grid, out entity, out rotation)) // Floof - BiomeCliffs
                 {
                     return true;
                 }
 
                 continue;
             }
+
+            // Floof Section - BiomeCliffs
+            if (layer is BiomeCliffLayer cliffLayer)
+            {
+                if (grid is { } cliffGrid
+                    && cliffLayer.GetEntity(_biomeCliffs.GetCliff(cliffGrid.Owner, indices, cliffLayer.CliffHeight, out var direction)) is { } cliff)
+                {
+                    entity = cliff.Id;
+                    rotation = direction.ToAngle();
+                    return true;
+                }
+
+                continue;
+            }
+            // Floof Section End
 
             // Decals might block entity so need to check if there's one in front of us.
             if (layer is not BiomeEntityLayer biomeLayer)

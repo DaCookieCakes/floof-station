@@ -1,0 +1,12 @@
+- type: entity
+  id: CrateFunDiscoBeachBall
+  parent: CrateGenericSteel
+  name: disco beach ball crate
+  description: A crate containing a Disco Beach Ball that turns any beach trip into Studio 54.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: DiscoBeachBall
+          amount: 1
