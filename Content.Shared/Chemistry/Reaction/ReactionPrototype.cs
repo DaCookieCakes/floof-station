@@ -42,7 +42,7 @@ namespace Content.Shared.Chemistry.Reaction
         ///     If true, this reaction will attempt to conserve thermal energy.
         /// </summary>
         [DataField]
-        public bool ConserveEnergy = true;
+        public bool ConserveEnergy = false; // FLOOF
 
         /// <summary>
         ///     The maximum temperature the reaction can occur at.
