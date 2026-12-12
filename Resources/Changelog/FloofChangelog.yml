@@ -1304,3 +1304,10 @@ Entries:
   id: 157
   time: '2026-12-12T04:23:17.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/474
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Ported nicer looking railings, wooden ones included.
+  id: 158
+  time: '2026-12-12T23:22:05.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/472
