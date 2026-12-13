@@ -489,6 +489,11 @@ public enum LogType
     /// </summary>
     SiliconLaw = 105,
 
+    /// <summary>
+    /// A player has withdrawn from a store
+    /// </summary>
+    StoreWithdrawal = 106,
+
     /// <summary> Floof
     /// Events related to players consent.
     /// </summary>
