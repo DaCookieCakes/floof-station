@@ -107,7 +107,7 @@
   - type: Climbable # so that ejected bodies don't get stuck
     vaultable: false
   - type: ContainerTemperature
-    coldDamageThreshold: 213
+    coldDamageThreshold: 10 # FLOOF - pre-#42785 value (upstream: 213)
   - type: GuideHelp
     guides:
     - Cryogenics

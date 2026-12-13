@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MIT
+
+using System.Linq;
+using Content.Shared._Omu.Construction;
+using Content.Shared._Omu.Construction.Conditions;
+using Content.Shared.Construction.Prototypes;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server._Omu.Construction;
+
+public sealed partial class ConstructionReachSystem : EntitySystem
+{
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<ConstructionReachEvent>(OnReach);
+    }
+
+    private void OnReach(ref ConstructionReachEvent args)
+    {
+        if (!_prototype.TryIndex<ConstructionPrototype>(args.Prototype, out var construction)
+            || construction.Conditions.OfType<TilesNotBlocked>().FirstOrDefault() is not { } footprint
+            || footprint.Tiles.Count == 0)
+        {
+            return;
+        }
+
+        var user = _transform.GetMapCoordinates(args.User).Position;
+        var rotation = args.Rotation.GetCardinalDir().ToAngle();
+        var target = args.Target;
+        args.Target = footprint.Tiles
+            .Select(tile => target.Offset(rotation.RotateVec(tile)))
+            .MinBy(spot => (_transform.ToMapCoordinates(spot).Position - user).LengthSquared());
+    }
+}
