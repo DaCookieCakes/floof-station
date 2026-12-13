@@ -109,7 +109,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             if (!TerminatingOrDeleted(ent))
                 PredictedDel(ent);
         }
-        
+
         _deletionQueue.Clear();
 
         TickEvaporation();
@@ -188,7 +188,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         UpdateEvaporation(entity, args.Solution.Comp.Solution);
         UpdateAppearance((entity, entity.Comp));
     }
-    
+
     // Floof section - tile fires
     private void UpdateFlammability(Entity<PuddleComponent?> entity, Solution? solution)
     {
