@@ -4,6 +4,7 @@
   save: false
   id: BaseControllable
   components:
+  - type: LanguageSpeaker # Starlight
   - type: Sprite
     noRot: true
     drawdepth: Mobs
@@ -54,6 +55,18 @@
   - type: MobMover
   - type: MovementSpeedModifier
   - type: LagCompensation
+  # Starlight-start: Languages
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    understands:
+    - GalacticCommon
+  # Starlight-end
+  # Floof-start
+  - type: OwnInteractionVerbs
+    allowedVerbs: [] # TODO: define something here, or don't.
+  - type: Carriable
+  # Floof-end
 
 - type: entity
   save: false
@@ -188,7 +201,9 @@
   abstract: true
   components:
   - type: AtmosExposed
+    exposedArea: 1 # FLOOF - ~150 W/K to the air, matching the old atmos transfer rate
   - type: Temperature
+    specificHeat: 42 # FLOOF - restore pre-#42785 heat capacity so regulation/sweating/fire/reagents keep their old K/s
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
