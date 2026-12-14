@@ -13,7 +13,7 @@ namespace Content.IntegrationTests.Tests._TP;
 [TestOf(typeof(BarnacleGrabSystem))]
 public sealed class BarnacleGrabTest : MovementTest
 {
-    private static readonly EntProtoId BarnacleProto = "TP14MobSeaBarnacle";
+    private static readonly EntProtoId BarnacleProto = "MobSeaBarnacle";
 
     protected override int Tiles => 6;
 

@@ -1,7 +1,7 @@
 - type: entity
   name: raw fish fillet
   parent: FoodMeatBase
-  id: TP14FoodMeatFish
+  id: FoodMeatFishFillet
   suffix: Trieste, Food
   description: A delicious, raw fillet.
   components:

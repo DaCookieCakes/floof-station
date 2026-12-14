@@ -7,15 +7,15 @@
 
 ## D ##
 - type: Tag
-  id: TP14TagDrifter
+  id: Drifter
 
 ## F ##
 - type: Tag
-  id: TP14TagFish
+  id: Fish
 
 ## M ##
 - type: Tag
-  id: TP14TagMimic
+  id: Mimic
 
 ## O ##
 - type: Tag

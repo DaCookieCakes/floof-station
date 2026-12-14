@@ -1,6 +1,6 @@
 - type: entity
-  id: TP14MobDrifter
-  parent: [ TP14BaseSimpleMob, TP14BaseMobSeaLandCreature, MobCombat, BaseSlicingRefinable, MobNightVision ]
+  id: MobDrifter
+  parent: [ BaseSeaSimpleMob, BaseMobSeaLandCreature, MobCombat, BaseSlicingRefinable, MobNightVision ]
   suffix: Trieste
   name: drifter
   description: A spindly, opportunistic predator which injects prey with a paralyzing agent before siphoning their blood.
@@ -15,7 +15,7 @@
         true
   - type: NpcFactionMember
     factions:
-    - TP14FactionSeaHostile
+    - FactionSeaHostile
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -42,7 +42,7 @@
     baseSprintSpeed: 3.5
   - type: SolutionManager
     solutions:
-    - TP14SolutionWeaponDrifter
+    - SolutionWeaponDrifter
   - type: MeleeChemicalInjector
     transferAmount: 4
     solution: melee
@@ -66,7 +66,7 @@
   - type: Tag
     tags:
     - FootstepSound
-    - TP14TagDrifter
+    - Drifter
   - type: PassiveDamage
     allowedStates:
     - Alive
@@ -102,7 +102,7 @@
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
-  id: TP14SolutionWeaponDrifter
+  id: SolutionWeaponDrifter
   categories: [ HideSpawnMenu ]
   components:
   - type: Solution
@@ -117,8 +117,8 @@
         Quantity: 0.5
 
 - type: entity
-  parent: [ SolutionFood, SolutionTiny, TP14BaseSimpleMob, TP14BaseMobSeaCreature, BaseSlicingRefinable, MobNightVision ]
-  id: TP14MobFish
+  parent: [ SolutionFood, SolutionTiny, BaseSeaSimpleMob, BaseMobSeaCreature, BaseSlicingRefinable, MobNightVision ]
+  id: MobFish
   suffix: Trieste
   name: fish
   description: It's a fish.
@@ -175,21 +175,15 @@
     - terrible
     - chewy
     - fishy
-  - type: Satiation
-    satiations:
-      Hunger:
-        prototype: TP14SeaCreatureHunger
-      Thirst:
-        prototype: SimpleMobBaseThirst
   - type: Extractable
     grindableSolutionName: food
   - type: Speech
     speechVerb: SmallMob
-    speechSounds: TP14SpeechSoundsJellid
+    speechSounds: SpeechSoundsJellid
   - type: Tag
     tags:
     - Trash
-    - TP14TagFish
+    - Fish
   - type: Solution
     solution:
       reagents:
@@ -197,7 +191,7 @@
         Quantity: 10
   - type: ToolRefinable
     refineResult:
-    - id: TP14FoodMeatFish
+    - id: FoodMeatFishFillet
       amount: 2
   - type: NpcFactionMember
     factions:
@@ -215,22 +209,22 @@
 
 - type: entity
   parent: FoodEgg
-  id: TP14FoodEggCaviar
+  id: FoodEggCaviar
   suffix: Trieste
   name: caviar
   components:
   - type: TimedSpawner
     prototypes:
-    - TP14MobFish
-    - TP14MobFish2
-    - TP14MobFish3
+    - MobFish
+    - MobFish2
+    - MobFish3
     intervalSeconds: 20
   - type: TimedDespawn
     lifetime: 21
 
 - type: entity
-  parent: TP14MobFish
-  id: TP14MobFish2
+  parent: MobFish
+  id: MobFish2
   components:
   - type: Sprite
     drawdepth: SmallMobs
@@ -246,8 +240,8 @@
         Base: splat-1
 
 - type: entity
-  parent: TP14MobFish
-  id: TP14MobFish3
+  parent: MobFish
+  id: MobFish3
   components:
   - type: Sprite
     drawdepth: SmallMobs
@@ -263,8 +257,8 @@
         Base: splat-2
 
 - type: entity
-  parent: [ SolutionFood, SolutionTiny, TP14BaseSimpleMob, AnimalMimic, BaseSlicingRefinable, MobNightVision ]
-  id: TP14MobFishMimic
+  parent: [ SolutionFood, SolutionTiny, BaseSeaSimpleMob, AnimalMimic, BaseSlicingRefinable, MobNightVision ]
+  id: MobFishMimic
   suffix: Trieste
   name: fish
   description: It's a fish.
@@ -295,7 +289,7 @@
         true
   - type: NpcFactionMember
     factions:
-    - TP14FactionSeaHostile
+    - FactionSeaHostile
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -323,21 +317,15 @@
         Base: fish-0
       Dead:
         Base: splat-0
-  - type: Satiation
-    satiations:
-      Hunger:
-        prototype: TP14SeaCreatureHunger
-      Thirst:
-        prototype: SimpleMobBaseThirst
   - type: Extractable
     grindableSolutionName: food
   - type: Speech
     speechVerb: SmallMob
-    speechSounds: TP14SpeechSoundsJellid
+    speechSounds: SpeechSoundsJellid
   - type: Tag
     tags:
     - Trash
-    - TP14TagFish
+    - Fish
   - type: Solution
     solution:
       reagents:
@@ -345,7 +333,7 @@
         Quantity: 10
   - type: ToolRefinable
     refineResult:
-    - id: TP14FoodMeatFish
+    - id: FoodMeatFishFillet
       amount: 2
   - type: Bloodstream
     bloodReferenceSolution:
@@ -363,8 +351,8 @@
         Piercing: 0
 
 - type: entity
-  parent: [ TP14BaseSimpleMob, TP14BaseMobSeaLandCreature, MobCombat, MobNightVision ]
-  id: TP14MobMimic
+  parent: [ BaseSeaSimpleMob, BaseMobSeaLandCreature, MobCombat, MobNightVision ]
+  id: MobSeaMimic
   suffix: Trieste
   name: mimic
   description: A horrific ambush predator. It infests fish until disturbed by larger prey and uses elecricity to immobilize their targets.
@@ -379,7 +367,7 @@
         true
   - type: NpcFactionMember
     factions:
-    - TP14FactionSeaHostile
+    - FactionSeaHostile
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -402,7 +390,7 @@
     baseSprintSpeed: 3
   - type: SolutionManager
     solutions:
-    - TP14SolutionWeaponMimic
+    - SolutionWeaponMimic
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 1
@@ -416,10 +404,10 @@
       - ReagentId: Blood
         Quantity: 50
   - type: Vocal
-    emoteSounds: TP14EmoteSoundsJellid
+    emoteSounds: EmoteSoundsJellid
   - type: Tag
     tags:
-    - TP14TagMimic
+    - Mimic
     - FootstepSound
   - type: MeleeWeapon
     altDisarm: false
@@ -449,7 +437,7 @@
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
-  id: TP14SolutionWeaponMimic
+  id: SolutionWeaponMimic
   categories: [ HideSpawnMenu ]
   components:
   - type: Solution
@@ -464,7 +452,7 @@
 
 - type: entity
   parent: MobGoliath
-  id: TP14MobSeaBarnacle
+  id: MobSeaBarnacle
   suffix: Trieste
   name: barnacle
   description: The sessile stage of a mimic's life cycle. One polyp can start a planetwide infestation!
@@ -490,7 +478,7 @@
   - type: Physics
     bodyType: Static
   - type: NPCUseActionOnTarget
-    actionId: TP14ActionBarnacleGrab
+    actionId: ActionBarnacleGrab
   - type: BarnacleGrab
   - type: MeleeWeapon
     damage:
@@ -508,7 +496,7 @@
 
 - type: entity
   parent: BaseAction
-  id: TP14ActionBarnacleGrab
+  id: ActionBarnacleGrab
   name: "[color=red]Tongue Lash[/color]"
   description: Lash out with your tongue and slowly reel in a target.
   components:
@@ -526,8 +514,8 @@
     event: !type:BarnacleGrabActionEvent
 
 - type: entity
-  parent: [ TP14BaseMobSeaLandCreature, TP14BaseSimpleMob, BaseSlicingRefinable, MobNightVision ]
-  id: TP14MobSeaBunny
+  parent: [ BaseMobSeaLandCreature, BaseSeaSimpleMob, BaseSlicingRefinable, MobNightVision ]
+  id: MobSeaBunny
   suffix: Trieste, Sea
   name: sea bunny
   description: An adorable bunny-like creature that lives in.. the sea!
@@ -610,13 +598,6 @@
       reagents:
       - ReagentId: InsectBlood
         Quantity: 20
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 0.5
-    damageRecovery:
-      types:
-        Asphyxiation: -0.5
   - type: CombatMode
   - type: ToolRefinable
     refineResult:
@@ -692,8 +673,8 @@
             state: neck
 
 - type: entity
-  parent: TP14MobSeaBunny
-  id: TP14MobLeafSheep
+  parent: MobSeaBunny
+  id: MobLeafSheep
   suffix: Trieste
   name: leaf sheep
   description: Similar to sea bunnies, but have beautiful leaf-like growths on their backs.

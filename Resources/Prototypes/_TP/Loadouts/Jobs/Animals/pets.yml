@@ -1,4 +1,4 @@
 - type: startingGear
-  id: TP14MobDaisyGear
+  id: MobDaisyGear
   equipment:
     head: ClothingHeadNurseHat

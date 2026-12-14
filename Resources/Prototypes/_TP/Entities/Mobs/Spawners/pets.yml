@@ -1,6 +1,6 @@
 - type: entity
   parent: MarkerBase
-  id: TP14SpawnerMobDaisy
+  id: SpawnerMobDaisy
   name: Daisy spawner
   suffix: Trieste, Botanist Pet
   components:
@@ -11,4 +11,4 @@
       sprite: _TP/Mobs/Animals/sea-bunny.rsi
   - type: ConditionalSpawner
     prototypes:
-    - TP14MobSeaBunnyDaisy
+    - MobSeaBunnyDaisy

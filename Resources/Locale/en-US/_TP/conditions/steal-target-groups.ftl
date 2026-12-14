@@ -1,1 +1,1 @@
-tp14-steal-target-groups-animal-daisy = Daisy
+steal-target-groups-animal-daisy = Daisy
