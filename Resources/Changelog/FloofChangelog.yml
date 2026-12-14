@@ -1311,3 +1311,10 @@ Entries:
   id: 158
   time: '2026-12-12T23:22:05.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/472
+- author: Pachat-Kas
+  changes:
+    - type: Tweak
+      message: The splash logo is now the winter one!
+  id: 159
+  time: '2026-12-14T02:55:09.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/479
