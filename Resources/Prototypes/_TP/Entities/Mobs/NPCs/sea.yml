@@ -1,7 +1,6 @@
 - type: entity
   id: MobDrifter
   parent: [ BaseSeaSimpleMob, BaseMobSeaLandCreature, MobCombat, BaseSlicingRefinable, MobNightVision ]
-  suffix: Trieste
   name: drifter
   description: A spindly, opportunistic predator which injects prey with a paralyzing agent before siphoning their blood.
   components:
@@ -119,7 +118,6 @@
 - type: entity
   parent: [ SolutionFood, SolutionTiny, BaseSeaSimpleMob, BaseMobSeaCreature, BaseSlicingRefinable, MobNightVision ]
   id: MobFish
-  suffix: Trieste
   name: fish
   description: It's a fish.
   components:
@@ -244,7 +242,6 @@
 - type: entity
   parent: [ SolutionFood, SolutionTiny, BaseSeaSimpleMob, AnimalMimic, BaseSlicingRefinable, MobNightVision ]
   id: MobFishMimic
-  suffix: Trieste
   name: fish
   description: It's a fish.
   components:
@@ -338,7 +335,6 @@
 - type: entity
   parent: [ BaseSeaSimpleMob, BaseMobSeaLandCreature, MobCombat, MobNightVision ]
   id: MobSeaMimic
-  suffix: Trieste
   name: mimic
   description: A horrific ambush predator. It infests fish until disturbed by larger prey and uses elecricity to immobilize their targets.
   components:
@@ -438,7 +434,6 @@
 - type: entity
   parent: MobGoliath
   id: MobSeaBarnacle
-  suffix: Trieste
   name: barnacle
   description: The sessile stage of a mimic's life cycle. One polyp can start a planetwide infestation!
   components:
@@ -501,7 +496,7 @@
 - type: entity
   parent: [ BaseMobSeaLandCreature, BaseSeaSimpleMob, BaseSlicingRefinable, MobNightVision ]
   id: MobSeaBunny
-  suffix: Trieste, Sea
+  suffix: Sea
   name: sea bunny
   description: An adorable bunny-like creature that lives in.. the sea!
   components:
@@ -660,7 +655,6 @@
 - type: entity
   parent: MobSeaBunny
   id: MobLeafSheep
-  suffix: Trieste
   name: leaf sheep
   description: Similar to sea bunnies, but have beautiful leaf-like growths on their backs.
   components:

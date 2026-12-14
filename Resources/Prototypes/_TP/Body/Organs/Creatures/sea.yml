@@ -15,19 +15,16 @@
 - type: entity
   parent: [ OrganBaseLungs, OrganSeaCreatureInternal ]
   id: OrganSeaCreatureLungs
-  suffix: Trieste
   name: gills
 
 - type: entity
   parent: [ OrganBaseLungs, OrganSeaCreatureInternal ]
   id: OrganSeaLandCreatureLungs
-  suffix: Trieste
   name: gills
 
 - type: entity
   id: OrganTumor
   parent: [ OrganBloodsucker, OrganAnimalStomach ]
-  suffix: Trieste
   name: festering tumor
   description: What... what is this?
   components:

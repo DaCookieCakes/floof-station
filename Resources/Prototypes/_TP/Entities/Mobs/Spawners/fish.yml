@@ -2,7 +2,7 @@
   name: fish spawner
   id: SpawnMobFish
   parent: MarkerBase
-  suffix: Trieste, Spawner, Sea
+  suffix: Spawner, Sea
   components:
   - type: Sprite
     layers:
@@ -17,7 +17,7 @@
   name: drifter spawner
   id: SpawnMobDrifter
   parent: MarkerBase
-  suffix: Trieste, Spawner, Drifter, Sea
+  suffix: Spawner, Drifter, Sea
   components:
   - type: Sprite
     layers:
@@ -31,7 +31,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnMobSeaBunny
-  suffix: Trieste, Spawner, Sea
+  suffix: Spawner, Sea
   name: sea bunny spawner
   components:
   - type: Sprite
@@ -46,7 +46,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnMobLeafSheep
-  suffix: Trieste, Spawner, Sea
+  suffix: Spawner, Sea
   name: leaf sheep spawner
   components:
   - type: Sprite
@@ -61,7 +61,6 @@
 - type: entity
   parent: MarkerBase
   id: SpawnMobBarnacle
-  suffix: Trieste
   name: barnacle spawner
   components:
   - type: Sprite

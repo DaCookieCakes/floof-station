@@ -2,7 +2,7 @@
   name: raw fish fillet
   parent: FoodMeatBase
   id: FoodMeatFishFillet
-  suffix: Trieste, Food
+  suffix: Food
   description: A delicious, raw fillet.
   components:
   - type: FlavorProfile

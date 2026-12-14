@@ -2,7 +2,7 @@
   parent: MarkerBase
   id: SpawnerMobDaisy
   name: Daisy spawner
-  suffix: Trieste, Botanist Pet
+  suffix: Botanist Pet
   components:
   - type: Sprite
     layers:

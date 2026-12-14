@@ -1,7 +1,7 @@
 - type: entity
   parent: [ MobSeaBunny ]
   id: MobSeaBunnyDaisy
-  suffix: Trieste, Hydroponics, Sea
+  suffix: Hydroponics, Sea
   name: Daisy
   description: A typical sea bunny, but this one seemingly breaths air. Do it for your Daisy!
   components:
