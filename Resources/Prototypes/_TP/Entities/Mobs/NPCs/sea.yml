@@ -384,6 +384,9 @@
       reagents:
       - ReagentId: Blood
         Quantity: 50
+  - type: Speech
+    speechVerb: SmallMob
+    speechSounds: SpeechSoundsJellid
   - type: Vocal
     emoteSounds: EmoteSoundsJellid
   - type: Tag
@@ -460,6 +463,9 @@
   - type: NPCUseActionOnTarget
     actionId: ActionBarnacleGrab
   - type: BarnacleGrab
+  - type: Speech
+    speechVerb: SmallMob
+    speechSounds: SpeechSoundsJellid
   - type: MeleeWeapon
     damage:
       types:
