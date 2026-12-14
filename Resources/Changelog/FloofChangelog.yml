@@ -1318,3 +1318,12 @@ Entries:
   id: 159
   time: '2026-12-14T02:55:09.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/479
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported sea creatures: fish, mimics, drifters, barnacles, sea bunnies and
+        leaf sheep!
+  id: 160
+  time: '2026-12-14T02:59:29.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/478
