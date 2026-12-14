@@ -46,7 +46,7 @@ public sealed class BarnacleGrabTest : MovementTest
             Assert.That(SEntMan.HasComponent<KnockedDownComponent>(SPlayer), "Player was not knocked down by the grab.");
         });
 
-        // This is longer than the event's knockdown time, 
+        // This is longer than the event's knockdown time,
         //  so they should have stood back up by now.
         await Pair.RunSeconds(3f);
 
