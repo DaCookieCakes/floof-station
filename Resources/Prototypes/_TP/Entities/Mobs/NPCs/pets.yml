@@ -7,6 +7,3 @@
   components:
   - type: Loadout
     prototypes: [ MobDaisyGear ]
-  - type: StealTarget
-    stealGroup:
-    - StealTargetGroupDaisy

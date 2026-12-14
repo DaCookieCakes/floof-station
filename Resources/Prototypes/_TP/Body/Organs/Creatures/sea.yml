@@ -13,14 +13,6 @@
     sprite: Mobs/Species/Human/organs.rsi
 
 - type: entity
-  parent: OrganSeaCreature
-  id: OrganSeaLandCreatureInternal
-  abstract: true
-  components:
-  - type: Sprite
-    sprite: Mobs/Species/Human/organs.rsi
-
-- type: entity
   parent: [ OrganBaseLungs, OrganSeaCreatureInternal ]
   id: OrganSeaCreatureLungs
   suffix: Trieste
@@ -86,24 +78,5 @@
         - id: OrganSeaCreatureLungs
         - id: OrganAnimalHeart
         - id: OrganMothStomach
-        - id: OrganAnimalLiver
-        - id: OrganAnimalKidneys
-
-- type: entity
-  parent: [ MobNightVision ]
-  id: BaseMobMimicCreature
-  abstract: true
-  components:
-  - type: TemperatureProtection
-    coolingCoefficient: 0.0
-
-  - type: Body
-  - type: EntityTableContainerFill
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganSeaLandCreatureLungs
-        - id: OrganAnimalHeart
-        - id: OrganTumor
         - id: OrganAnimalLiver
         - id: OrganAnimalKidneys

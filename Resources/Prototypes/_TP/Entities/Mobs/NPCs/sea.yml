@@ -208,21 +208,6 @@
         Piercing: 0
 
 - type: entity
-  parent: FoodEgg
-  id: FoodEggCaviar
-  suffix: Trieste
-  name: caviar
-  components:
-  - type: TimedSpawner
-    prototypes:
-    - MobFish
-    - MobFish2
-    - MobFish3
-    intervalSeconds: 20
-  - type: TimedDespawn
-    lifetime: 21
-
-- type: entity
   parent: MobFish
   id: MobFish2
   components:
