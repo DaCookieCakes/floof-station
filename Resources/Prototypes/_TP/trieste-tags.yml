@@ -5,6 +5,18 @@
 - type: Tag
   id: TagCoffeeMakerBoard
 
+## D ##
+- type: Tag
+  id: Drifter
+
+## F ##
+- type: Tag
+  id: Fish
+
+## M ##
+- type: Tag
+  id: Mimic
+
 ## O ##
 - type: Tag
   id: TP14TagOvenMachineBoard
