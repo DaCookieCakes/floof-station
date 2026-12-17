@@ -1334,3 +1334,10 @@ Entries:
   id: 161
   time: '2026-12-16T22:25:19.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/480
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Fixed squirting into containers.
+  id: 162
+  time: '2026-12-17T00:14:52.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/486
