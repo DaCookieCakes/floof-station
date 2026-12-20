@@ -1288,3 +1288,56 @@ Entries:
   id: 155
   time: '2026-12-12T02:13:23.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/473
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: >-
+        Coffee baskets no longer keep their stirring and tamping when the
+        grounds are changed.
+  id: 156
+  time: '2026-12-12T04:15:44.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/470
+- author: DaCookieCakes
+  changes:
+    - type: Fix
+      message: Undamned wizden's thermal dynamics for chemical reactions.
+  id: 157
+  time: '2026-12-12T04:23:17.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/474
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: Ported nicer looking railings, wooden ones included.
+  id: 158
+  time: '2026-12-12T23:22:05.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/472
+- author: Pachat-Kas
+  changes:
+    - type: Tweak
+      message: The splash logo is now the winter one!
+  id: 159
+  time: '2026-12-14T02:55:09.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/479
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported sea creatures: fish, mimics, drifters, barnacles, sea bunnies and
+        leaf sheep!
+  id: 160
+  time: '2026-12-14T02:59:29.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/478
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Walls no longer merge into firelocks.
+  id: 161
+  time: '2026-12-16T22:25:19.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/480
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Fixed squirting into containers.
+  id: 162
+  time: '2026-12-17T00:14:52.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/486

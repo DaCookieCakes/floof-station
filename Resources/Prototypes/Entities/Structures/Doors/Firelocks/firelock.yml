@@ -79,10 +79,6 @@
         - FullTileMask
         layer:
         - AirlockLayer
-  # Floof Section - Flooding
-  - type: IconSmooth
-    key: doors
-  # Floof Section End
   - type: Door
     openDrawDepth: WallTops
     closeTimeOne: 0.1

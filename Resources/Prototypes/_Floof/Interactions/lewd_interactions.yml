@@ -65,7 +65,7 @@
           components: [RefillableSolution]
   action:
     !type:OrganSolutionTransferAction
-      sourceSolution: vagina
+      sourceSolution: skeneGland
 
 - type: Interaction
   id: PissIntoContainer

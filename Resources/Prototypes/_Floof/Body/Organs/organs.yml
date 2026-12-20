@@ -20,7 +20,7 @@
     - type: VisualOrganMarkings
       markingData:
         group: Genital
-        layers: 
+        layers:
           - Penis
       hideableLayers:
         - enum.HumanoidVisualLayers.Penis
@@ -52,9 +52,9 @@
       layers:
         - state: vagina-a
     - type: ProducerGenital
-      solutionId: vagina
+      solutionId: skeneGland
     - type: BodyFluidProducer
-      solutionName: vagina
+      solutionName: skeneGland
       reagentId: Squirt
       minHungerThreshold: Peckish
     - type: VisualOrganMarkings
@@ -69,11 +69,10 @@
       data:
         sprite: _Floof/Mobs/Customization/Genital/vagina.rsi
 #        state: vagina_dentata_1_0_FRONT
-    - type: Solution
-      id: vagina
-      solution:
-        maxVol: 120 # yes, totally normal
-        canReact: false
+    - type: SolutionManager
+      solutions:
+        - SolutionVaginaWomb
+        - SolutionVaginaSkeneGland
 
 - type: entity
   parent:
@@ -142,3 +141,31 @@
       reagents:
       - ReagentId: Piss
         Quantity: 320
+
+- type: entity
+  parent: SolutionLarge
+  id: SolutionVaginaWomb
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Solution
+      id: womb
+      solution:
+        maxVol: 120 # yes, totally normal
+        canReact: false
+
+# If you come into this codebase looking for medical accuracy then this is where it probably falls short.
+# I know squirt is mostly water from the bladder, but the bladder is already used for pee, so plumbing squirt
+# through there is harder so in our magical ss14 word all squirt comes from the skene glad, deal with it.
+- type: entity
+  parent: SolutionLarge
+  id: SolutionVaginaSkeneGland
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Solution
+      id: skeneGland
+      solution:
+        maxVol: 120 # yes, totally normal
+        canReact: false
+        reagents:
+          - ReagentId: Squirt
+            Quantity: 120

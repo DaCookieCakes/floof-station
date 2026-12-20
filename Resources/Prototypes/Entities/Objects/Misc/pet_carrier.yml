@@ -33,12 +33,16 @@
         - ItemMask
   - type: EntityStorage
     capacity: 1
-    airtight: false
     whitelist:
       tags:
         - VimPilot # If it can fit in a Vim it can fit in a pet carrier.
       components: # Floof - pet carrier people
         - HumanoidProfile # Floof - pet carrier people
+  - type: ContainerAir
+    airVolume: 200
+    air:
+      volume: 200
+    airtight: false
   - type: Weldable
   - type: ResistLocker
   - type: PlaceableSurface
