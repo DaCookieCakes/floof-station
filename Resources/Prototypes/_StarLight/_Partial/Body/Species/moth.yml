@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobMoth
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Moffic
+    understands:
+    - GalacticCommon
+    - Moffic

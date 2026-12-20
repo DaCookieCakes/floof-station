@@ -1,0 +1,27 @@
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceMoth
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
+
+# Pre-45205 temperature
+# Flight
+- type: !PartialOnly entity
+  id: MobMoth
+  components:
+  - type: TemperatureDamage
+    heatDamageThreshold: 320
+  - type: Flight
+
+# Ice-creams
+# Allow digesting anything
+- type: !PartialOnly entity
+  id: OrganMothStomach
+  components:
+  - type: Stomach
+    specialDigestible:
+      tags:
+      - IceCream
+    isSpecialDigestibleExclusive: false
