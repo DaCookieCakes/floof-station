@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobDiona
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Sylvan
+    understands:
+    - GalacticCommon
+    - Sylvan
