@@ -1,0 +1,22 @@
+# Saw markings
+- type: !PartialOnly markingsGroup
+  id: Vulpkanin
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 5
+
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceVulpkanin
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
+
+# Restore coefficients
+- type: !PartialOnly entity
+  id: MobVulpkanin
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.2
+    coolingCoefficient: 0.3

@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobVulpkanin
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Canilunzt
+    understands:
+    - GalacticCommon
+    - Canilunzt
