@@ -8,7 +8,7 @@
 
 # Bellow
 # Pre-45205 temperature
-- type: entity
+- type: !PartialOnly entity
   id: MobReptilian
   components:
   - type: Speech
@@ -18,7 +18,7 @@
 
 # Ice-creams
 # Allow digesting anything
-- type: entity
+- type: !PartialOnly entity
   id: OrganReptilianStomach
   components:
   - type: Stomach

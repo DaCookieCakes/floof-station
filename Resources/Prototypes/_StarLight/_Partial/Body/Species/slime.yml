@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobSlimePerson
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Bubblish
+    understands:
+    - GalacticCommon
+    - Bubblish
