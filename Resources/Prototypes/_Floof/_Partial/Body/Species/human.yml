@@ -1,3 +1,11 @@
+# Tails
+- type: !PartialOnly markingsGroup
+  id: Human
+  limits:
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: false
+
 # Bladder
 - type: !PartialOnly entity
   id: AppearanceHuman

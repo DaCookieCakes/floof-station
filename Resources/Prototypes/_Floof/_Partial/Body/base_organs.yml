@@ -1,0 +1,9 @@
+# Underwear to items
+- type: !PartialOnly entity
+  id: OrganBaseTorso
+  components:
+  - type: VisualOrganMarkings
+    markingData:
+      layers:
+      - !Remove UndergarmentTop
+      - !Remove UndergarmentBottom

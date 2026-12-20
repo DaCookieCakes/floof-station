@@ -66,8 +66,8 @@
       - Tail
       - Overlay
       - TailOverlay
-      # - UndergarmentTop # Floof - underwear items
-      # - UndergarmentBottom # Floof - underwear items
+      - UndergarmentTop
+      - UndergarmentBottom
       - Special
 
 - type: entity
