@@ -1,0 +1,4 @@
+- type: !PartialOnly alertOrder
+  id: BaseAlertOrder
+  order:
+    - !Index:2 alertType: Shadekin

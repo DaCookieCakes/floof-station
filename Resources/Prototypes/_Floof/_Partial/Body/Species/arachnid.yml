@@ -1,0 +1,9 @@
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceArachnid
+  categories: [ HideSpawnMenu ]
+  name: arachnid appearance
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
