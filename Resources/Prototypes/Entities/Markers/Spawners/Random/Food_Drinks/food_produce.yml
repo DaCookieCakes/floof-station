@@ -183,3 +183,4 @@
       - id: FoodPomegranate # Frontier
         amount: !type:RangeNumberSelector
           range: 1, 5
+      # End Floof additions

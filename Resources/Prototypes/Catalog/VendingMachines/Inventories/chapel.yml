@@ -42,7 +42,7 @@
       # FLOOF: Start
       ClothingHandsChaplainWarmers: 2
       ClothingUnderSocksChaplain: 2
-      # FLOOF: End1
+      # FLOOF: End
       TarotCardDeckBox: 1 # Moffstation - Add Tarot cards to the chapel vending machine.
     contrabandInventory:
       ClothingShoesCult: 4

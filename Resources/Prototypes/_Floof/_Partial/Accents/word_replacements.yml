@@ -1,0 +1,5 @@
+# Feroxi
+- type: !PartialOnly accent
+  id: pirate
+  wordReplacements:
+    accent-pirate-replaced-33: accent-pirate-replacement-33
