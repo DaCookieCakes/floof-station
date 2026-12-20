@@ -1,0 +1,27 @@
+# Crawling change
+# Height/Width
+# Item offering
+- type: !PartialOnly entity
+  id: BaseSpeciesMobNoCrawl
+  components:
+  - type: UnderTableCrawling
+  - type: BloodstreamAffectedByMass
+    power: 0.6
+  - type: FlightAffectedByScale
+  - type: OfferItem
+
+# Pre-45205 temperature
+- type: !PartialOnly entity
+  id: BaseSpeciesMobOrganicNoCrawl
+  components:
+  - type: Temperature
+    specificHeat: 42
+  - type: TemperatureDamage
+    heatDamageThreshold: 325
+    coldDamageThreshold: 260
+
+# Scents
+- type: !PartialOnly entity
+  id: BaseSpeciesMobOrganicNoCrawl
+  components:
+  - type: Smeller

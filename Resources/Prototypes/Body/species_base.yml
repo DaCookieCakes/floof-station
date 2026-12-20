@@ -56,7 +56,6 @@
         - MobMask
         layer:
         - MobLayer
-  - type: UnderTableCrawling # Floof - under-furniture crawling
   - type: FloorOcclusion
   - type: RangedDamageSound
     soundGroups:
@@ -160,10 +159,6 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
-  - type: BloodstreamAffectedByMass # Floof - HeightWidth
-    power: 0.6
-  - type: FlightAffectedByScale # Floof - HeightWidth
-  - type: OfferItem # Floof - item offering
 
 - type: entity
   abstract: true
@@ -202,10 +197,9 @@
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
-    specificHeat: 42 # FLOOF - restore pre-#42785 heat capacity
   - type: TemperatureDamage
-    heatDamageThreshold: 325 # FLOOF - pre-#45205 value (upstream: 316.15)
-    coldDamageThreshold: 260 # FLOOF - pre-#42785 value (upstream: 273.15)
+    heatDamageThreshold: 316.15
+    coldDamageThreshold: 273.15
     coldDamage:
       types:
         Cold: 0.1 #per second, scales with temperature & other constants
@@ -240,7 +234,6 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
-  - type: Smeller # Floof - scents
 
 - type: entity
   abstract: true

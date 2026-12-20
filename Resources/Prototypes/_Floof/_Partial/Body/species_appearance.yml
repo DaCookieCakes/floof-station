@@ -1,5 +1,4 @@
 # New layer ordering. NOTE: We can't move entries, so we have to swap them. Thanks, Wiz.
-# Bladder
 - type: !PartialOnly entity
   id: BaseSpeciesLayers
   components:
@@ -32,6 +31,11 @@
     - !Index:2 map: [ "enum.HumanoidVisualLayers.TesticlesBehind" ]
     - !Index:3 map: [ "enum.HumanoidVisualLayers.VaginaBehind" ]
     - !Index:4 map: [ "enum.HumanoidVisualLayers.BreastsBehind" ]
+
+# Bladder
+- type: !PartialOnly entity
+  id: BaseSpeciesAppearance
+  components:
   - type: InitialBody
     relationships:
       Torso: [ Bladder ]
