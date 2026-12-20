@@ -1,0 +1,7 @@
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceHorror
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
