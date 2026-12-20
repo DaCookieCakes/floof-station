@@ -1,0 +1,7 @@
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceVox
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
