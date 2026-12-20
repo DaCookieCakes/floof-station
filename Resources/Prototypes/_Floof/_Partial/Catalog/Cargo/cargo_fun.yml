@@ -1,0 +1,4 @@
+# Price increase
+- type: !PartialOnly cargoProduct
+  id: FunPlushies
+  cost: 1500
