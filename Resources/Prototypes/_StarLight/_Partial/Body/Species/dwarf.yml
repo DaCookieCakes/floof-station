@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobDwarf
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - SolCommon
+    understands:
+    - GalacticCommon
+    - SolCommon
