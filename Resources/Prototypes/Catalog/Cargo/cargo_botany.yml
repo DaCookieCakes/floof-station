@@ -34,7 +34,7 @@
     sprite: Objects/Specific/Hydroponics/apple.rsi
     state: seed
   product: CrateHydroponicsSeeds
-  cost: 620 #Floof added seeds
+  cost: 600
   category: cargoproduct-category-name-hydroponics
   group: market
 

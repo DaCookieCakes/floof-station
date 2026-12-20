@@ -1,0 +1,4 @@
+# Added seeds
+- type: !PartialOnly cargoProduct
+  id: HydroponicsSeeds
+  cost: 640
