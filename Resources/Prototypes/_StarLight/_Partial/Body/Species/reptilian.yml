@@ -1,0 +1,11 @@
+# Languages
+- type: !PartialOnly entity
+  id: MobReptilian
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Draconic
+    understands:
+    - GalacticCommon
+    - Draconic

@@ -1,0 +1,28 @@
+# Bladder
+- type: !PartialOnly entity
+  id: AppearanceReptilian
+  components:
+  - type: InitialBody
+    organs:
+      Bladder: OrganBladder
+
+# Bellow
+# Pre-45205 temperature
+- type: entity
+  id: MobReptilian
+  components:
+  - type: Speech
+    allowedEmotes: [ 'Bellow' ]
+  - type: TemperatureDamage
+    heatDamageThreshold: 400
+
+# Ice-creams
+# Allow digesting anything
+- type: entity
+  id: OrganReptilianStomach
+  components:
+  - type: Stomach
+    specialDigestible:
+      tags:
+      - IceCream
+    isSpecialDigestibleExclusive: false
