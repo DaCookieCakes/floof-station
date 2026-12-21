@@ -13,6 +13,7 @@ using Content.Server.Parallax;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Events;
+using Content.Shared.Station.Events;
 using JetBrains.Annotations;
 using Content.Shared.Administration;
 using Content.Shared.Antag;
