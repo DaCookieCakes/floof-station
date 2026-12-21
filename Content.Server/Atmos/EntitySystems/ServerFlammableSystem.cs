@@ -53,7 +53,7 @@ public sealed partial class ServerFlammableSystem : FlammableSystem
 
     private readonly Dictionary<Entity<FlammableComponent>, float> _fireEvents = new();
 
-    private const int FirestackEnergy = 37500; // joules release when on fire
+    private const int FirestackEnergy = 12500; // joules release when on fire // FLOOF - pre-#45205 value, upstream's 37500 assumed the larger mob heat capacity we reverted
 
     public override void Initialize()
     {

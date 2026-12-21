@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "iris and pupil by BoiWab, inspired by the work of Orsoniks. lid taken from Aurorastation at commit https://github.com/Aurorastation/Aurora.3/commit/639227c952a8012a88288257140166ca7419385d, edited by Skubman (github: angelofallars). Combined for Floof Station",
+  "size": {"x": 32, "y": 32},
+  "states": [
+    {"name": "iris", "directions": 4},
+    {"name": "pupil", "directions": 4},
+    {"name": "lid", "directions": 4}
+  ]
+}

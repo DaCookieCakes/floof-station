@@ -1,0 +1,9 @@
+- type: traitCategory
+  id: Scents
+  name: trait-category-scents
+  maxPoints: 2
+
+- type: traitCategory
+  id: ScentsNSFW
+  name: trait-category-scents-nsfw
+  maxPoints: 2

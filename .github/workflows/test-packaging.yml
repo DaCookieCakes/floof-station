@@ -33,11 +33,9 @@ concurrency:
 jobs:
   build:
     name: Test Packaging
-    if: github.event.pull_request.draft == false
+    if: github.actor != 'PJBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: read
+
     steps:
       - name: Checkout Master
         uses: actions/checkout@v7
@@ -53,6 +51,11 @@ jobs:
         run: |
           cd RobustToolbox/
           git submodule update --init --recursive
+
+      - name: Setup .NET Core
+        uses: actions/setup-dotnet@v4.1.0
+        with:
+          dotnet-version: 10.0.x
 
       - name: Install dependencies
         run: dotnet restore Content.Packaging/Content.Packaging.csproj

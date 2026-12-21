@@ -186,6 +186,7 @@
       Plastic: 100
   - type: StaticPrice
     price: 30 # increases in price after decomposed into raw materials
+  - type: MoffStainRepellentCoated # Moff - Mostly solid plastic, and it means Vox don't look like they just climbed out of the dumpster constantly
 
 - type: entity
   parent: [ClothingMaskBase, BaseFoldable]
@@ -300,6 +301,7 @@
   name: sterile mask
   description: A sterile mask designed to help prevent the spread of diseases.
   components:
+  - type: FloodMask # Floof - flooding
   - type: Sprite
     sprite: Clothing/Mask/sterile.rsi
   - type: Clothing
@@ -314,6 +316,7 @@
       Plastic: 25
   - type: StaticPrice
     price: 5
+  - type: MoffStainRepellentCoated # Moff - Mostly solid plastic, and it means Vox don't look like they just climbed out of the dumpster constantly
 
 - type: entity
   parent: ClothingMaskBase
@@ -321,6 +324,7 @@
   name: muzzle
   description: To stop that awful noise.
   components:
+  - type: FloodMask # Floof - flooding
   - type: Item
     size: Tiny
   - type: Sprite

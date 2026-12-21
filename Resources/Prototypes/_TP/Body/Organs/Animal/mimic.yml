@@ -1,0 +1,16 @@
+- type: entity
+  id: AnimalMimic
+  abstract: true
+  components:
+  - type: TemperatureProtection
+    coolingCoefficient: 0.0
+  - type: Body
+  - type: EntityTableContainerFill
+    containers:
+      body_organs: !type:AllSelector
+        children:
+        - id: OrganSeaLandCreatureLungs
+        - id: OrganBloodsuckerHeart
+        - id: OrganTumor
+        - id: OrganBloodsuckerLiver
+        - id: OrganAnimalKidneys
