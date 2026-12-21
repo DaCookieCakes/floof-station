@@ -1,0 +1,23 @@
+- type: construction
+  id: CoffeeBasket
+  graph: CoffeeUtensils
+  startNode: start
+  targetNode: basket
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: CoffeeMixer
+  graph: CoffeeUtensils
+  startNode: start
+  targetNode: stirrer
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: CoffeePress
+  graph: CoffeeUtensils
+  startNode: start
+  targetNode: tamper
+  category: construction-category-tools
+  objectType: Item

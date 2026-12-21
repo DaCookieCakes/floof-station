@@ -2,18 +2,15 @@ name: "Labels: Review"
 
 on:
   pull_request_target:
-    types: [ review_requested, opened ]
+    types: [review_requested, opened]
 
 jobs:
-  label:
+  add_label:
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
     steps:
-      - uses: actions-ecosystem/action-add-labels@v1
-        with:
-          labels: "S: Needs Review"
-
-      - uses: actions-ecosystem/action-remove-labels@v1
-        with:
-          labels: "S: Awaiting Changes"
+    - uses: actions-ecosystem/action-add-labels@v1
+      with:
+        labels: "S: Needs Review"
+    - uses: actions-ecosystem/action-remove-labels@v1
+      with:
+        labels: "S: Awaiting Changes"

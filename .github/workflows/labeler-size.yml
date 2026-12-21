@@ -1,18 +1,13 @@
 name: "Labels: Size"
-
-on: [ pull_request_target ]
-
+on: pull_request_target
 jobs:
-  label:
+  size-label:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       - name: size-label
         uses: "pascalgn/size-label-action@v0.5.5"
         env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GITHUB_TOKEN: "${{ secrets.BOT_TOKEN }}"
         with:
           # Custom size configuration
           sizes: >
