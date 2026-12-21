@@ -107,7 +107,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             // SolutionContainerChangedEvent as a part of their shutdown, like during a round restart.
             UpdateFlammability(ent, null);
             if (!TerminatingOrDeleted(ent))
-                PredictedDel(ent);
+                Del(ent);
         }
 
         _deletionQueue.Clear();
