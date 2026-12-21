@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [SolutionFood, SolutionToolNormal, Clothing, BaseSlicingRefinable]
+  parent: [SolutionFood, SolutionToolNormal, Clothing, AllowSuitStorageClothing, BaseSlicingRefinable, MoffStainableClothingBase, ClothingPinnableBase] # FLOOF: 'AllowSuitStorageClothing', 'ClothingPinnableBase' # Moffstation - mixed in MoffStainableClothingBase
   id: UnsensoredClothingUniformBase
   components:
   - type: Sprite
@@ -13,6 +13,11 @@
     refineResult:
     - id: MaterialCloth1
       amount: 3
+  - type: HideLayerClothing
+    layers:
+      Vagina: INNERCLOTHING
+      Penis: INNERCLOTHING
+      Breasts: INNERCLOTHING
   - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering
     materialComposition:
       Cloth: 150
@@ -28,6 +33,23 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  # Forky - start - clothing stains
+  - type: Stainable
+    clothingVisuals:
+      jumpsuit:
+      - sprite: /Textures/_Funkystation/Effects/blood.rsi
+        state: uniformblood
+    itemVisuals:
+      left:
+      - sprite: Effects/Stains/jumpsuit.rsi
+        state: inhand-right
+      right:
+      - sprite: Effects/Stains/jumpsuit.rsi
+        state: inhand-left
+    iconVisuals:
+    - sprite: /Textures/_Funkystation/Effects/blood.rsi
+      state: uniformbloodicon
+  # Forky - end
 
 - type: entity
   abstract: true
@@ -37,6 +59,23 @@
   - type: Clothing
     slots: [innerclothing]
     femaleMask: UniformTop
+  # Forky - start - clothing stains
+  - type: Stainable
+    clothingVisuals:
+      jumpsuit:
+      - sprite: /Textures/_Funkystation/Effects/blood.rsi
+        state: uniformblood
+    itemVisuals:
+      left:
+      - sprite: Effects/Stains/jumpskirt.rsi
+        state: inhand-right
+      right:
+      - sprite: Effects/Stains/jumppskirt.rsi
+        state: inhand-left
+    iconVisuals:
+    - sprite: /Textures/_Funkystation/Effects/blood.rsi
+      state: uniformbloodicon
+    # Forky - end
 
 - type: entity
   abstract: true
@@ -61,6 +100,26 @@
   - type: Clothing
     slots: [innerclothing]
     femaleMask: UniformTop
+  - type: Tag # FLOOF
+    tags:
+    - Jumpskirt
+  # Forky - start - clothing stains
+  - type: Stainable
+    clothingVisuals:
+      jumpsuit:
+      - sprite: /Textures/_Funkystation/Effects/blood.rsi
+        state: uniformblood
+    itemVisuals:
+      left:
+      - sprite: Effects/Stains/jumpskirt.rsi
+        state: inhand-right
+      right:
+      - sprite: Effects/Stains/jumpskirt.rsi
+        state: inhand-left
+    iconVisuals:
+    - sprite: /Textures/_Funkystation/Effects/blood.rsi
+      state: uniformbloodicon
+    # Forky - end
 
 - type: entity
   abstract: true

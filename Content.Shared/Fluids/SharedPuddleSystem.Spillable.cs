@@ -1,3 +1,4 @@
+#if false // Floof - moved to _Floof/Fluids, kept so syncs merge upstream changes into it
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -15,6 +16,7 @@ using Content.Shared.Spillable;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared._Funkystation.Fluids;
 using Robust.Shared.Player;
 
 namespace Content.Shared.Fluids;
@@ -165,6 +167,14 @@ public abstract partial class SharedPuddleSystem
 
             var splitSolution = _solutionContainerSystem.SplitSolution(soln.Value, totalSplit / hitCount);
 
+            // Forky - Start - Stains
+            if (splitSolution.Volume > 0)
+            {
+                var stainEv = new SpilledOnEvent(entity.Owner, splitSolution.Clone());
+                RaiseLocalEvent(hit, stainEv);
+            }
+            // Forky - End
+
             AdminLogger.Add(LogType.MeleeHit,
                 $"{ToPrettyString(args.User):actor} "
                 + $"splashed {SharedSolutionContainerSystem.ToPrettyString(splitSolution):solution} "
@@ -207,3 +217,5 @@ public abstract partial class SharedPuddleSystem
         args.Cancel("pacified-cannot-throw-spill");
     }
 }
+
+#endif

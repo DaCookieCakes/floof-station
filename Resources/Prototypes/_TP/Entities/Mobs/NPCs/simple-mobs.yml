@@ -1,0 +1,20 @@
+- type: entity
+  parent: [ BaseSimpleMob, MobAtmosExposed, MobCombat, MobBloodstream, MobFlammable ]
+  id: BaseSeaSimpleMob
+  suffix: AI
+  abstract: true
+  components:
+  - type: StatusEffects
+    allowed:
+    - Electrocution
+    - Pacified
+    - Flashed
+    - Adrenaline
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 150
+  - type: MobPrice
+    price: 150
+  - type: FloatingVisuals
