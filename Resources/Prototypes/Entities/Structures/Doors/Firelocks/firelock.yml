@@ -198,6 +198,7 @@
   name: firelock
   suffix: Edge
   components:
+    - type: FloodDry # Floof - Flooding
     - type: Sprite
       sprite: Structures/Doors/Misc/edge_door_hazard.rsi
       snapCardinals: false

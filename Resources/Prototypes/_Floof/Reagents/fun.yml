@@ -1,0 +1,78 @@
+# Masc production
+- type: reagent
+  id: ReagentTestosteGo
+  name: reagent-name-testoste-go
+  desc: reagent-desc-testoste-go
+  physicalDesc: reagent-physical-desc-syrupy
+  group: Special
+  flavor: berry
+  color: "#0080ff"
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:ModifyFluidProduction
+          modifier: 2
+          categories: [ Dick ]
+
+# Masc reduction
+- type: reagent
+  id: ReagentShrinker
+  name: reagent-name-shrinker
+  desc: reagent-desc-shrinker
+  physicalDesc: reagent-physical-desc-thin
+  group: Special
+  flavor: berry
+  color: "#b8dbff"
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:ModifyFluidProduction
+          modifier: 0.25
+          categories: [ Dick ]
+
+# Fem production
+- type: reagent
+  id: ReagentMegaMilkMax
+  name: reagent-name-megamilk
+  desc: reagent-desc-megamilk
+  physicalDesc: reagent-physical-desc-syrupy
+  group: Special
+  flavor: cherry
+  color: "#ff9999"
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:ModifyFluidProduction
+          modifier: 2
+          categories: [ Breasts ]
+
+- type: reagent
+  id: ReagentHucowSpecial
+  name: reagent-name-hucow-special
+  desc: reagent-desc-hucow-special
+  physicalDesc: reagent-physical-desc-milky
+  group: Special
+  flavor: milk
+  color: "#edf9ff"
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:ModifyFluidProduction
+          modifier: 2
+          categories: [ Breasts, Vagina ]
+
+# Fem reduction
+- type: reagent
+  id: ReagentBreastsBGone
+  name: reagent-name-breasts-b-gone
+  desc: reagent-desc-breasts-b-gone
+  physicalDesc: reagent-physical-desc-thin
+  group: Special
+  flavor: cherry
+  color: "#992222"
+  metabolisms:
+    Bloodstream:
+      effects:
+        - !type:ModifyFluidProduction
+          modifier: 0.25
+          categories: [ Breasts ]

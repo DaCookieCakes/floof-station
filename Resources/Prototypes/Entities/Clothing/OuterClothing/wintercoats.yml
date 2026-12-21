@@ -4,6 +4,9 @@
   name: winter coat
   description: A heavy jacket made from 'synthetic' animal furs.
   components:
+  - type: TemperatureProtection # FLOOF - restore separate heating/cooling coefficients
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
   - type: Sprite
     sprite: Clothing/OuterClothing/WinterCoats/coat.rsi
   - type: Clothing

@@ -1,0 +1,27 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from SS13 Shiptest, recolored to wood by Pachat-Kas",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "wood_round",
+            "directions": 4
+        },
+        {
+            "name": "wood_side",
+            "directions": 4
+        },
+        {
+            "name": "wood_corner",
+            "directions": 4
+        },
+        {
+            "name": "wood_corner_small",
+            "directions": 4
+        }
+    ]
+}

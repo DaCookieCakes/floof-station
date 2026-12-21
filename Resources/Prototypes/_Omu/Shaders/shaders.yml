@@ -1,0 +1,4 @@
+- type: shader
+  id: BilliardsBalls
+  kind: source
+  path: "/Textures/_Omu/Shaders/billiards_balls.swsl"

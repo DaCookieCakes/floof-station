@@ -18,6 +18,7 @@ repos:
   rev: v6.0.0
   hooks:
   - id: mixed-line-ending # Ensures no CRLF
+    args: [--fix=lf]
   - id: end-of-file-fixer # Ensures text files end with a newline
   - id: trailing-whitespace # Cleans up newlines and spaces
     args: [--markdown-linebreak-ext=md] # Ensures double space breaks don't get clobbered
