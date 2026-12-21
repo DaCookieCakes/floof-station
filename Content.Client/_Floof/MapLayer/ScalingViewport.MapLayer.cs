@@ -9,7 +9,7 @@ public sealed partial class ScalingViewport
 {
     [Dependency] private IOverlayManager _overlayManager = default!;
 
-    private const string PlacementOverlayType = "Robust.Client.Placement.PlacementManager+PlacementOverlay";
+    private const string PlacementOverlayType = "Robust.Client.Placement.PlacementSystem+PlacementOverlay";
 
     private MapLayerSystem? _layers;
     private Overlay? _placementOverlay;
