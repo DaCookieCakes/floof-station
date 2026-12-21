@@ -1,0 +1,20 @@
+- type: biomeTemplate
+  id: OpenOcean
+  layers:
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorOceanSurface
+
+- type: biomeTemplate
+  id: Seabed
+  layers:
+  - !type:BiomeTileLayer
+    threshold: -1.0
+    tile: FloorAsteroidSand
+  - !type:BiomeCliffLayer
+    allowedTiles:
+    - FloorAsteroidSand
+    cliffHeight: 10
+    side: SandCliff
+    corner: SandCliffCorner
+    smallCorner: SandCliffCornerSmall

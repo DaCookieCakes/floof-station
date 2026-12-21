@@ -1,0 +1,73 @@
+- type: entity
+  name: fish spawner
+  id: SpawnMobFish
+  parent: MarkerBase
+  suffix: Spawner, Sea
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Animals/fish.rsi
+      state: fish-0
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFish
+
+- type: entity
+  name: drifter spawner
+  id: SpawnMobDrifter
+  parent: MarkerBase
+  suffix: Spawner, Drifter, Sea
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Aliens/drifters.rsi
+      state: drifter
+  - type: ConditionalSpawner
+    prototypes:
+    - MobDrifter
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSeaBunny
+  suffix: Spawner, Sea
+  name: sea bunny spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Animals/sea-bunny.rsi
+      state: sea-rabbit-idle
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSeaBunny
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobLeafSheep
+  suffix: Spawner, Sea
+  name: leaf sheep spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Animals/LeafSheep/normal.rsi
+      state: leaf-sheep-idle
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLeafSheep
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBarnacle
+  name: barnacle spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Aliens/barnacle.rsi
+      state: barnacle
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSeaBarnacle
