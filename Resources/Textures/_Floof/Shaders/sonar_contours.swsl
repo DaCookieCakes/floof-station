@@ -1,0 +1,88 @@
+light_mode unshaded;
+
+const highp float width = 3.0;
+const highp float minor_alpha = 0.18;
+const highp float major_alpha = 0.45;
+const highp float fill_alpha = 0.3;
+const highp float fill_shade = 0.55;
+
+uniform highp float interval;
+uniform highp float major;
+uniform highp float meters_per_pixel;
+uniform highp float cell;
+uniform highp vec4 color;
+uniform highp vec4 color_high;
+uniform highp vec4 color_mid;
+uniform highp vec4 color_deep;
+uniform highp float color_span;
+uniform highp float reference;
+uniform highp vec2 origin;
+uniform highp float view_range;
+
+highp vec2 readDepth(highp vec2 texel) {
+    highp vec4 raw = texture2D(TEXTURE, (texel + 0.5) * TEXTURE_PIXEL_SIZE);
+    highp vec3 bytes = floor(raw.rgb * 255.0 + 0.5);
+    return vec2((bytes.r * 65536.0 + bytes.g * 256.0 + bytes.b) / 64.0, raw.a);
+}
+
+highp vec4 bspline(highp float t) {
+    highp float u = 1.0 - t;
+    highp float t2 = t * t;
+    highp float t3 = t2 * t;
+    return vec4(u * u * u, 3.0 * t3 - 6.0 * t2 + 4.0, -3.0 * t3 + 3.0 * t2 + 3.0 * t + 1.0, t3) / 6.0;
+}
+
+highp vec4 bsplineSlope(highp float t) {
+    highp float u = 1.0 - t;
+    highp float t2 = t * t;
+    return vec4(-u * u, 3.0 * t2 - 4.0 * t, -3.0 * t2 + 2.0 * t + 1.0, t2) / 2.0;
+}
+
+highp float visibility(highp vec2 floorWorld) {
+    highp float left = clamp(1.0 - length(floorWorld - origin) / view_range, 0.0, 1.0);
+    return left * left;
+}
+
+void fragment() {
+    highp vec2 base = floor(UV);
+    highp vec2 f = UV - base;
+    highp vec4 wx = bspline(f.x);
+    highp vec4 wy = bspline(f.y);
+    highp vec4 sx = bsplineSlope(f.x);
+    highp vec4 sy = bsplineSlope(f.y);
+
+    highp float depth = 0.0;
+    highp vec2 slope = vec2(0.0);
+    highp float valid = 1.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            highp vec2 texel = readDepth(base + vec2(float(i - 1), float(j - 1)));
+            valid = min(valid, texel.y);
+            depth += wx[i] * wy[j] * texel.x;
+            slope += vec2(sx[i] * wy[j], wx[i] * sy[j]) * texel.x;
+        }
+    }
+
+    highp float v = depth / interval;
+    highp vec2 gradient = slope / (cell * interval);
+    highp float steepness = max(length(gradient), 0.000001);
+
+    highp float level = floor(v + 0.5);
+    highp float s = (v - level) / steepness / meters_per_pixel;
+    highp float coverage = clamp(width / 2.0 + 0.5 - abs(s), 0.0, 1.0);
+
+    highp float t = clamp(0.5 + (depth - reference) / (2.0 * color_span), 0.0, 1.0);
+    highp vec3 tint = t < 0.5
+        ? mix(color_high.rgb, color_mid.rgb, t * 2.0)
+        : mix(color_mid.rgb, color_deep.rgb, t * 2.0 - 1.0);
+
+    highp float base_alpha = mod(level, major) < 0.5 ? major_alpha : minor_alpha;
+
+    highp float line = coverage * base_alpha;
+    highp float alpha = line + fill_alpha * (1.0 - line);
+    highp vec3 rgb = mix(tint * fill_shade, color.rgb, line / max(alpha, 0.000001));
+
+    COLOR = vec4(rgb, valid < 0.5 ? 0.0 : alpha * visibility(UV * cell));
+    LIGHT = vec4(1.0);
+    MODULATE = vec4(1.0);
+}
