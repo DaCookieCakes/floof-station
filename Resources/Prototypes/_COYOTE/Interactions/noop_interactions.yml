@@ -1,0 +1,149 @@
+- type: Interaction
+  id: Nod
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Obvious
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Decline
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Subtle
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Bow
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Obvious
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Curtsey
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Obvious
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Nom
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: true
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 2}
+  effectSuccess:
+    popup: Obvious
+    sound: {path: /Audio/Effects/bite.ogg}
+    soundPerceivedByOthers: true
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Blush
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Subtle
+    sound: {path: /Audio/_Floof/Lewd/blush.ogg}
+    soundPerceivedByOthers: false
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: BlushSelf
+  parent: SelfInteractionBase
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: true
+  effectSuccess:
+    popup: Obvious
+    sound: {path: /Audio/_Floof/Lewd/blush.ogg}
+    soundPerceivedByOthers: true
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Wink
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 20}
+  effectSuccess:
+    popup: Subtle
+    sound: {path: /Audio/_Floof/Lewd/blush.ogg}
+    soundPerceivedByOthers: false
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: WinkSelf
+  parent: SelfInteractionBase
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: false
+  contactInteraction: false
+  allowSelfInteract: true
+  effectSuccess:
+    popup: Obvious
+    sound: {path: /Audio/_Floof/Lewd/blush.ogg}
+    soundPerceivedByOthers: true
+  action:
+    !type:NoOpAction
+
+- type: Interaction
+  id: Nuzzle
+  parent: BaseGlobal
+  priority: 4
+  requiresHands: false
+  requiresCanInteract: true
+  contactInteraction: false
+  allowSelfInteract: false
+  range: {max: 2}
+  effectSuccess:
+    popup: Subtle
+    sound: {path: /Audio/_Floof/Lewd/blush.ogg}
+    soundPerceivedByOthers: false
+  action:
+    !type:NoOpAction

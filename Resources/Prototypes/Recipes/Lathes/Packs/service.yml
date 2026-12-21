@@ -39,6 +39,9 @@
   - BoozeDispenserMachineCircuitboard
   - SodaDispenserMachineCircuitboard
   - SmartFridgeCircuitboard
+  - TP14LatheRecipeOvenMachineCircuitboard # TRIESTE
+  - CoffeeMakerCircuitboardRecipe # TRIESTE
+  - WashingMachineCircuitboard # Forky - clothing stains
 
 - type: latheRecipePack
   id: HydroponicsStatic
@@ -78,6 +81,8 @@
   - PushHorn
 
 - type: latheRecipePack
+  parent:
+  - ServiceBoardsEuphoria # Euphoria
   id: ServiceBoards
   recipes:
   - BiofabricatorMachineCircuitboard
