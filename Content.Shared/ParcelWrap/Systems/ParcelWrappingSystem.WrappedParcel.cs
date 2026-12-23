@@ -145,6 +145,9 @@ public sealed partial class ParcelWrappingSystem
         var parcelTransform = Transform(parcel);
         _audio.PlayPredicted(parcel.Comp.UnwrapSound, parcelTransform.Coordinates, user);
 
+        if (_net.IsClient) // Floof - parcel unwrap
+            return null;
+
         var containedEntity = parcel.Comp.Contents.ContainedEntity;
         if (containedEntity is { } parcelContents)
         {

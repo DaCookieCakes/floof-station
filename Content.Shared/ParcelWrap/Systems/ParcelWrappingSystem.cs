@@ -9,6 +9,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
+using Content.Shared.Storage.Components; // imp
 
 namespace Content.Shared.ParcelWrap.Systems;
 
@@ -54,6 +55,16 @@ public sealed partial class ParcelWrappingSystem : EntitySystem
     [PublicAPI]
     public bool IsWrappable(Entity<ParcelWrapComponent> wrapper, EntityUid target)
     {
+        // imp edit start, make sure that if the targeted entity has EntityStorageComponent, it's closed
+        if (TryComp<EntityStorageComponent>(target, out var entityStorage))
+        {
+            if (entityStorage.Open)
+            {
+                return false;
+            }
+        }
+        // imp edit end
+
         return
             // Wrapping cannot wrap itself
             wrapper.Owner != target &&
