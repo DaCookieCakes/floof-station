@@ -1,0 +1,7 @@
+# Auto-menders
+- type: !PartialOnly entityTable
+  id: LockerFillChiefMedicalOfficerNoHardsuit
+  table: !type:AllSelector
+    children:
+    - id: AutoMenderBurnFilled
+    - id: AutoMenderBruteFilled

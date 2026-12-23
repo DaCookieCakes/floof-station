@@ -64,6 +64,13 @@
   - BiochemicalStasis
 
 - type: technologyPosition
+  id: AutoMenderTech
+  technology: AutoMenderTech
+  position:  5,5
+  prerequisites:
+  - MechanizedTreatment
+
+- type: technologyPosition
   id: AdvancedCleaning
   technology: AdvancedCleaning
   position: -1,5

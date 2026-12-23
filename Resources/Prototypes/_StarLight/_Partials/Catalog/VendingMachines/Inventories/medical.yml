@@ -1,0 +1,8 @@
+# Auto-menders
+- type: !PartialOnly vendingMachineInventory
+  id: NanoMedPlusInventory
+  categories:
+  - !CombineIndex:0 startingInventory:
+      AutoMenderBruteFilled: 1
+      AutoMenderBurnFilled: 1
+
