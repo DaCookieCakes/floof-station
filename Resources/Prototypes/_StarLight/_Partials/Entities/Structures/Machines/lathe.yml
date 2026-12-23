@@ -1,0 +1,7 @@
+# Auto-menders
+- type: !PartialOnly entity
+  id: MedicalTechFab
+  components:
+  - type: Lathe
+    dynamicPacks:
+    - StarlightAutomendersDynamic

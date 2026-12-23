@@ -1,0 +1,14 @@
+- type: technology
+  id: AutoMenderTech
+  name: research-technology-automenders
+  icon:
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi # FLOOF
+    state: menderBrute      # FLOOF
+  discipline: CivilianServices  # FLOOF: 'Biochemical'
+  tier: 2
+  cost: 6000
+  recipeUnlocks:
+    - AutoMenderBrute
+    - AutoMenderBurn
+  radioChannels:
+  - Medical

@@ -85,7 +85,12 @@ public sealed partial class HealingSystem : EntitySystem
 
         // Re-verify that we can heal the damage.
         var dontRepeat = false;
-        if (TryComp<StackComponent>(args.Used.Value, out var stackComp))
+
+        // Floof: Reagent-based healers.
+        if (TryDrainHealingSolution(args.Used.Value, ref dontRepeat))
+        {
+        }
+        else if (TryComp<StackComponent>(args.Used.Value, out var stackComp))
         {
             _stacks.ReduceCount((args.Used.Value, stackComp), 1);
 
@@ -194,6 +199,10 @@ public sealed partial class HealingSystem : EntitySystem
             return false;
 
         if (TryComp<StackComponent>(healing, out var stack) && stack.Count < 1)
+            return false;
+
+        // Floof
+        if (!CanUseDrainHealing(healing, user))
             return false;
 
         if (!HasDamage(healing, target!))

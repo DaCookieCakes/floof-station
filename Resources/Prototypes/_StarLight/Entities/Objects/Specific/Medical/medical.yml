@@ -1,0 +1,11 @@
+- type: entity
+  parent: BaseHealingItem
+  id: BaseStarlightHealingItem
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/medical.rsi
+  - type: Item
+    size: Small
+    sprite: _Starlight/Objects/Specific/Medical/medical.rsi
+    heldPrefix: ointment
