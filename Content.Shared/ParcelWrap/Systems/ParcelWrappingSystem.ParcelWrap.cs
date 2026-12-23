@@ -172,7 +172,13 @@ public sealed partial class ParcelWrappingSystem
     {
         // If an override is defined on the target, use that.
         if (Resolve(target, ref target.Comp, logMissing: false))
+        {
+            // imp addition start
+            if (target.Comp.WrapTypes.TryGetValue(wrapper.Comp.ParcelPrototype, out var wrapType))
+                return wrapType;
+            // imp addition end
             return target.Comp.ParcelPrototype;
+        }
 
         return wrapper.Comp.ParcelPrototype;
     }
