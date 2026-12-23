@@ -1357,3 +1357,14 @@ Entries:
   id: 164
   time: '2026-12-22T13:43:12.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/495
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: You can buy gift wrapping paper from cargo!
+    - type: Add
+      message: Crates and lockers can be parcel wrapped.
+    - type: Tweak
+      message: Wrapped parcels have been resprited.
+  id: 165
+  time: '2026-12-23T01:17:01.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/496
