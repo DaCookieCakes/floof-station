@@ -1,8 +1,9 @@
 # Auto-menders
+# We have to put the 'combine' tag on its own line due to engine bugs. WIZDEEEEN!
 - type: !PartialOnly vendingMachineInventory
   id: NanoMedPlusInventory
   categories:
-  - !CombineIndex:0 startingInventory:
+  - !CombineIndex:0
+    startingInventory:
       AutoMenderBruteFilled: 1
       AutoMenderBurnFilled: 1
-
