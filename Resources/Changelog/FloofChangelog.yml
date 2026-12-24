@@ -1375,3 +1375,10 @@ Entries:
   id: 166
   time: '2026-12-23T13:11:39.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/497
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Harpies and moths can fly again, and Harpies can sing again.
+  id: 167
+  time: '2026-12-24T03:36:44.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/499
