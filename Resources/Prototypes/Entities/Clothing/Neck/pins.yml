@@ -15,6 +15,7 @@
     - ClothMade #idk man its on the parent
     - MonkeyWearable
     - WhitelistChameleon
+  - type: Pin # Floof - pinned clothing
 
 - type: entity
   parent: ClothingNeckPinBase

@@ -1,0 +1,24 @@
+
+# Automenders
+
+- type: latheRecipe
+  id: AutoMenderBrute
+  result: AutoMenderBrute
+  categories:
+  - Tools
+  completetime: 4
+  materials:
+    Plastic: 200
+    Steel: 100
+    Silver: 50
+
+- type: latheRecipe
+  id: AutoMenderBurn
+  result: AutoMenderBurn
+  categories:
+  - Tools
+  completetime: 4
+  materials:
+    Plastic: 200
+    Steel: 100
+    Silver: 50
