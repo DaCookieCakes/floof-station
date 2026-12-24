@@ -4,7 +4,6 @@ using Content.Shared._Floof.CCVars;
 using Content.Shared._Floof.Ghost;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
-using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
@@ -24,7 +23,7 @@ public sealed partial class GhostRespawnSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MindContainerComponent, MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<GhostRespawnComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeNetworkEvent<GhostRespawnRequestEvent>(OnRespawnRequest);
     }
@@ -32,9 +31,9 @@ public sealed partial class GhostRespawnSystem : EntitySystem
     /// <summary>
     ///     Records the death on the mind, so ghosts take their time of death from the death instead of from ghosting.
     /// </summary>
-    private void OnMobStateChanged(EntityUid uid, MindContainerComponent comp, MobStateChangedEvent args)
+    private void OnMobStateChanged(MobStateChangedEvent args)
     {
-        if (!_mind.TryGetMind(uid, out _, out var mind, comp))
+        if (!_mind.TryGetMind(args.Target, out _, out var mind))
             return;
 
         if (args.NewMobState == MobState.Dead)
