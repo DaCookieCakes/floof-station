@@ -1,0 +1,13 @@
+- type: npcFaction
+  id: FactionSeaHostile
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - PetsNT
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - Xenoborg

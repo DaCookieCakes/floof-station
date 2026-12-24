@@ -46,6 +46,10 @@
   id: CrateGeneric
   categories: [ HideSpawnMenu ]
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/CrateCandles.rsi # Floof - flooding
+      state: mask # Floof - flooding
   - type: Icon
     sprite: Structures/Storage/Crates/generic.rsi
     state: icon
@@ -78,6 +82,11 @@
     node: crategenericsteel
     containers:
     - entity_storage
+  - type: ParcelWrapOverride # imp
+    parcelPrototype: WrappedParcelCrate
+    wrapDelay: 2.0
+    wrapTypes: # imp addition
+      WrappedGift: WrappedGiftCrate
 
 - type: entity
   parent: CrateGeneric
@@ -92,6 +101,10 @@
   id: CrateBaseSecure
   suffix: Secure
   components:
+  - type: FloodMask # Floof - flooding
+    sprite: # Floof - flooding
+      sprite: _Floof/Flooding/Masks/CrateBaseSecure.rsi # Floof - flooding
+      state: mask # Floof - flooding
   - type: Lock
   - type: LockVisuals
   - type: AccessReader
