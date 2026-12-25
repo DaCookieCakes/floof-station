@@ -1382,3 +1382,14 @@ Entries:
   id: 167
   time: '2026-12-24T03:36:44.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/499
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported the Radio Host, with a radio station to broadcast music, CDs and
+        live shows!
+    - type: Add
+      message: Ported tape recorders.
+  id: 168
+  time: '2026-12-25T11:41:29.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/502
