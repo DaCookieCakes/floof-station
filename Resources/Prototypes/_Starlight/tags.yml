@@ -1,0 +1,17 @@
+- type: Tag
+  id: StationRadioCircuitboard
+
+- type: Tag
+  id: CD
+
+- type: Tag
+  id: CDCase
+
+- type: Tag
+  id: VinylSleeveFit
+
+- type: Tag
+  id: MilkCarton # Storage whitelist: MilkCrate
+
+- type: Tag
+  id: VinylSleeve # Storage whitelist: RecordMilkCrate, SyndicateMilkCrate

@@ -1,0 +1,137 @@
+- type: entity
+  parent: BaseItem
+  id: TapeRecorder
+  name: tape recorder
+  description: Anything said into this device can and will be used against you in a court of space law.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/tape_recorder.rsi
+    layers:
+    - state: taperecorder_empty
+    - state: taperecorder_idle
+      map: ["tape"]
+      visible: false
+  - type: Item
+    size: Small
+  - type: TapeRecorder
+  - type: ActiveListener
+    range: 4
+  - type: UseDelay
+    delay: 1
+  - type: Speech
+  - type: ItemSlots
+    slots:
+      cassette_tape:
+        priority: 4
+        whitelist:
+          components:
+          - FitsInTapeRecorder
+  - type: ContainerContainer
+    containers:
+      cassette_tape: !type:ContainerSlot
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.TapeRecorderVisuals.Mode:
+        tape:
+          Stopped: { state: "taperecorder_idle" }
+          Playing: { state: "taperecorder_playing" }
+          Recording: { state: "taperecorder_recording" }
+          Rewinding: { state: "taperecorder_rewinding" }
+      enum.TapeRecorderVisuals.TapeInserted:
+        tape:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ActivatableUI
+    key: enum.TapeRecorderUIKey.Key
+    inHandsOnly: true
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.TapeRecorderUIKey.Key:
+        type: TapeRecorderBoundUserInterface
+
+- type: entity
+  parent: BaseItem
+  id: CassetteTape
+  name: cassette tape
+  description: A magnetic tape that can hold up to two minutes of content on either side.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/cassette_tapes.rsi
+    layers:
+    - state: tape_greyscale
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: tape_ribbonoverlay
+      map: [ "enum.ToggleableVisuals.Layer" ]
+      visible: false
+  - type: Item
+    size: Tiny
+  - type: Damageable
+  - type: TapeCassette
+    maxCapacity: 1800 # Floof - 30 minutes, was 180
+    repairWhitelist:
+      tags:
+      - Screwdriver
+      - Write
+  - type: FitsInTapeRecorder
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tape_greyscale: Rainbow
+
+- type: entity
+  suffix: Interview with Garry Smosh
+  parent: CassetteTape
+  id: CassetteTapeInterview
+  components:
+  - type: Label
+    currentLabel: tape-interview-label
+  - type: TapeCassette
+    recordedData:
+      - timestamp: 2
+        name: tape-interview-name-dervin
+        message: tape-interview-message-1
+      - timestamp: 6
+        name: tape-interview-name-dervin
+        message: tape-interview-message-2
+      - timestamp: 14
+        name: tape-interview-name-smosh
+        message: tape-interview-message-3
+      - timestamp: 18
+        name: tape-interview-name-dervin
+        message: tape-interview-message-4
+      - timestamp: 23
+        name: tape-interview-name-dervin
+        message: tape-interview-message-5
+      - timestamp: 28
+        name: tape-interview-name-smosh
+        message: tape-interview-message-6
+      - timestamp: 34
+        name: tape-interview-name-dervin
+        message: tape-interview-message-7
+      - timestamp: 38
+        name: tape-interview-name-dervin
+        message: tape-interview-message-8
+      - timestamp: 42
+        name: tape-interview-name-smosh
+        message: tape-interview-message-9
+      - timestamp: 46
+        name: tape-interview-name-belview
+        message: tape-interview-message-10
+      - timestamp: 50
+        name: tape-interview-name-smosh
+        message: tape-interview-message-11
+      - timestamp: 54
+        name: tape-interview-name-dervin
+        message: tape-interview-message-12
+      - timestamp: 58
+        name: tape-interview-name-belview
+        message: tape-interview-message-13

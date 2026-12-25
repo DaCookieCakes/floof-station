@@ -1,0 +1,10 @@
+- type: latheRecipePack
+  id: CassetteTape
+  recipes:
+  - CassetteTape
+  - BroadcastTape
+
+- type: latheRecipePack
+  id: TapeRecorder
+  recipes:
+  - TapeRecorder

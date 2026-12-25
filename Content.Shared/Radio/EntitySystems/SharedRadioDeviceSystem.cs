@@ -10,6 +10,10 @@ using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 
 using Robust.Shared.Prototypes;
+using Content.Shared._Floof.StationRadio; // Floof - Radio Host microphone
+using Content.Shared._Starlight.StationRadio.Components; // Starlight  - Examine the station radio server to see if microphone is active.
+using Content.Shared._Starlight.StationRadio.Systems; // Starlight - Radio Host
+using Robust.Shared.Random; // Starlight - Radio Host
 
 namespace Content.Shared.Radio.EntitySystems;
 
@@ -24,6 +28,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [Dependency] private SharedRadioSystem _radio = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private IRobustRandom _random = default!; // Starlight - Radio Host
 
     // Used to prevent a shitter from using a bunch of radios to spam chat.
     private readonly HashSet<(string, EntityUid, RadioChannelPrototype)> _recentlySent = [];
@@ -122,7 +127,11 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             var state = Loc.GetString(ent.Comp.Enabled
                 ? "handheld-radio-component-on-state"
                 : "handheld-radio-component-off-state");
-            var message = Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight Start
+            var message = HasComp<BroadcastMicrophoneComponent>(ent) // Floof - Radio Host microphone, was StationRadioServerComponent
+                ? Loc.GetString("station-radio-server-microphone-on-use", ("radioState", state))
+                : Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight End
             _popup.PopupEntity(message, user.Value, user.Value);
         }
 
@@ -252,7 +261,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnReceiveRadio(Entity<RadioSpeakerComponent> ent, ref RadioReceiveEvent args)
     {
-        if (ent.Owner == args.RadioSource)
+        if (ent.Owner == args.RadioSource || !_power.IsPowered(ent.Owner)) // Goobstation - Radio Host
             return;
 
         var nameEv = new TransformSpeakerNameEvent(args.MessageSource, Name(args.MessageSource));
@@ -262,12 +271,24 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             ("speaker", Name(ent.Owner)),
             ("originalName", nameEv.VoiceName));
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
+        // Starlight - Start - Radio Host
+        var chatType = InGameICChatType.Whisper; // Default, messages from radios are sent as whispers.
+        var transmitRange = ChatTransmitRange.GhostRangeLimit; // Default, all ghosts can hear whispers from radios.
+        if (TryComp<StationRadioReceiverComponent>(ent.Owner, out var receiverComp))
+        {
+            // transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio. // Floof - Radio Host, no TTS so show it in chat
+            chatType = !receiverComp.BoostVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
+        }
+        // Starlight - End
+
         var message = args.OriginalChatMsg.Message; // Starlight-edit: The chat system will handle the rest and re-obfuscate if needed.
+        if (receiverComp != null) // Starlight - Radio Host
+            message = SharedStationRadioReceiverSystem.Garble(message, receiverComp.Interference, _random); // Starlight - Radio Host
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
         _chat.TrySendInGameICMessage(ent.Owner,
             message,
-            InGameICChatType.Whisper,
-            ChatTransmitRange.GhostRangeLimit,
+            chatType, // Starlight - Radio Host (InGameICChatType.Whisper -> chatType)
+            transmitRange, // Starlight - Radio Host (ChatTransmitRange.GhostRangeLimit -> transmitRange)
             nameOverride: name,
             checkRadioPrefix: false,
             languageOverride: args.Language);
@@ -358,5 +379,27 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
 
         Dirty(ent);
     }
-}
+    // Starlight - Start
+    #region Starlight
 
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<StationRadioServerComponent, ExaminedEvent>(OnExamined);
+    }
+
+    /// <summary>
+    /// Examining a Radio Station Server will now tell you if it is recording or not.
+    /// </summary>
+    private void OnExamined(EntityUid uid, StationRadioServerComponent comp, ref ExaminedEvent args)
+    {
+        if (!TryComp<RadioMicrophoneComponent>(uid, out var mic))
+            return;
+
+        args.PushMarkup(Loc.GetString(mic.Enabled
+            ? "station-radio-server-examine-not-recording"
+            : "station-radio-server-examine-recording"));
+    }
+    #endregion
+    // Starlight - End
+}

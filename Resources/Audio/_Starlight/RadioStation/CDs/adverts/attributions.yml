@@ -1,0 +1,4 @@
+- files: ["bill_movie.ogg", "captain_training.ogg", "cargonia.ogg", "chemistry.ogg", "danitos_burritos.ogg", "dans_tickets.ogg", "grones.ogg", "pope_crunch_cereal.ogg", "quick_noodles.ogg", "overlord.ogg"] # Floof - cloning_psa.ogg and security_psa.ogg are in CDs/misc
+  license: "CC-BY-NC-SA-3.0" # Floof - Goonstation assets are CC-BY-NC-SA-3.0, was CC-BY-SA-4.0
+  copyright: "taken from goonstation"
+  source: "https://github.com/goonstation/goonstation/tree/master/sound/radio_station/adverts"

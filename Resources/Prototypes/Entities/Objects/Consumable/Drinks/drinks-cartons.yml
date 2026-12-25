@@ -214,6 +214,10 @@
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/milk.rsi
+  - type: Tag # Starlight
+    tags:
+    - Ingredient
+    - MilkCarton
 
 - type: entity
   parent: DrinkCartonMilk
@@ -228,6 +232,7 @@
   - type: Tag
     tags:
     - Ingredient
+    - MilkCarton # Starlight
 
 - type: entity
   parent: DrinkCartonNormalBase
@@ -237,6 +242,10 @@
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/soymilk.rsi
+  - type: Tag # Starlight
+    tags:
+    - Ingredient
+    - MilkCarton
 
 - type: entity
   parent: DrinkCartonSoyMilk
@@ -251,6 +260,7 @@
   - type: Tag
     tags:
     - Ingredient
+    - MilkCarton # Starlight
 
 - type: entity
   parent: [DrinkBaseMaterialPlastic, DrinkCartonNormalBase]
@@ -260,6 +270,10 @@
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/oatmilk.rsi
+  - type: Tag # Starlight
+    tags:
+    - Ingredient
+    - MilkCarton
 
 - type: entity
   parent: DrinkCartonOatMilk
@@ -275,6 +289,7 @@
   - type: Tag
     tags:
     - Ingredient
+    - MilkCarton # Starlight
 
 # Large cartons
 

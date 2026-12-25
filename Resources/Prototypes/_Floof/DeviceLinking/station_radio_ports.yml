@@ -1,0 +1,5 @@
+- type: sourcePort
+  id: BroadcastMicrophonePort
+  name: signal-port-name-broadcast-microphone
+  description: signal-port-description-broadcast-microphone
+  defaultLinks: [ StationRadioRigPort ]

@@ -53,6 +53,7 @@
   - Medical
   - GenpopEnter
   - GenpopLeave
+  - Journalism # Goobstation
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]

@@ -1,0 +1,54 @@
+- type: entity
+  parent: MarkerBase
+  id: EntityLayoutSpawnerBase
+  name: entity layout
+  description: Places a set of entities around itself, then deletes itself.
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+
+- type: entity
+  parent: EntityLayoutSpawnerBase
+  id: EntityLayoutRadioStation
+  name: station radio layout
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Starlight/Structures/Machines/StationRadio/mixer.rsi
+      state: icon
+  - type: EntityLayoutSpawner
+    entities:
+    - id: StationRadioServer
+      offset: -1,0
+    - id: TableWood
+      offset: 0,0
+    - id: StationRadioMixer
+      offset: 0,0
+    - id: PaperRadioStationGuide
+      offset: 0,-0.22
+    - id: Multitool
+      offset: -0.31,-0.1
+    - id: BroadcastMicrophone
+      offset: 0.31,-0.06
+    - id: StationRadioRig
+      offset: 1,0
+    - id: TableWood
+      offset: 2,0
+    - id: CDPlayer
+      offset: 2,0
+    - id: CdRackFilledFull
+      offset: -1,-1
+    - id: ChairOfficeDark
+      offset: 0,-1
+      rotation: 180
+    - id: TableWood
+      offset: 2,-1
+    - id: BroadcastRecorder
+      offset: 2,-1
+    - id: RadioHandheldStation
+      offset: 1.72,-1.12
+    - id: RecordMilkCrateFilled
+      offset: -1,-2

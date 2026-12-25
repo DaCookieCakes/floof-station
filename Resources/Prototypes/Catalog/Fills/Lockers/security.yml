@@ -191,6 +191,7 @@
     - id: HandLabeler
     - id: PlushieLizardJobDetective
       prob: 0.02
+    - id: BoxTapeRecorder # Starlight
 
 - type: entity
   id: ClosetBombFilled

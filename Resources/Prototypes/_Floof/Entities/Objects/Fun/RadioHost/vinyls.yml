@@ -1,0 +1,16 @@
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylOneAgainstAll
+  name: "vinyl: One Against All"
+  description: "A tense, driving electronic tune. By: mrjajkes"
+  components:
+  - type: Sprite
+    state: default
+    layers:
+    - state: default
+    - state: label
+      color: "#b51d1d"
+  - type: Vinyl
+    labelColor: "#b51d1d"
+    song:
+      path: /Audio/_Floof/RadioStation/mrjajkes/OneAgainstAll.ogg

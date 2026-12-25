@@ -1,0 +1,19 @@
+- type: roleLoadout
+  id: JobRadioHost
+  groups:
+  - GroupTankHarness # for Vox
+  - RadioHostJumpsuit
+  - RadioHostOuterClothing
+  - CommonBackpack
+  - PassengerSocks # Floof
+  - PassengerShoes # Floof - was CivilianShoes
+  - Survival
+  - UnderwearTop # Floof - Underwear
+  - UnderwearBottom # Floof - Underwear
+  - Trinkets
+  - Wallet # Floof - Wallets
+  - PassengerNeck # Floof - was Scarves
+  # - Pins # Floof - no Pins group
+  # - Pens # Floof - no Pens group
+  - GroupSpeciesBreathTool
+  - RadioHostGlasses

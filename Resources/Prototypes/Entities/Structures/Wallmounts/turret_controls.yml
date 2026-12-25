@@ -134,6 +134,7 @@
     - Security
     - Service
     - Theatre
+    - Journalism # Starlight
   - type: DeviceList
     isAllowList: true
   - type: DeviceNetwork

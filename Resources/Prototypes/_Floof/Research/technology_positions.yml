@@ -36,6 +36,13 @@
   position: 0,2
 
 - type: technologyPosition
+  id: RadioMusicCommunications
+  technology: RadioMusicCommunications
+  position: 1,2
+  prerequisites:
+  - AdvancedEntertainment
+
+- type: technologyPosition
   id: MeatManipulation
   technology: MeatManipulation
   position: -3,5
@@ -234,75 +241,75 @@
 - type: technologyPosition
   id: SalvageWeapons
   technology: SalvageWeapons
-  position: 1,0
+  position: 2,0
 
 - type: technologyPosition
   id: DraconicMunitions
   technology: DraconicMunitions
-  position: 2,2
+  position: 3,2
   prerequisites:
   - SalvageWeapons
 
 - type: technologyPosition
   id: WeaponizedLaserManipulation
   technology: WeaponizedLaserManipulation
-  position: 4,0
+  position: 5,0
   prerequisites:
   - DraconicMunitions
 
 - type: technologyPosition
   id: NonlethalAmmunition
   technology: NonlethalAmmunition
-  position: 2,3
+  position: 3,3
   prerequisites:
   - SalvageWeapons
 
 - type: technologyPosition
   id: UraniumMunitions
   technology: UraniumMunitions
-  position: 3,2
+  position: 4,2
   prerequisites:
   - DraconicMunitions
 
 - type: technologyPosition
   id: ExplosiveTechnology
   technology: ExplosiveTechnology
-  position: 2,-1
+  position: 3,-1
   prerequisites:
   - SalvageWeapons
 
 - type: technologyPosition
   id: SpecialMeans
   technology: SpecialMeans
-  position: 4,3
+  position: 5,3
   prerequisites:
   - AdvancedRiotControl
 
 - type: technologyPosition
   id: AdvancedRiotControl
   technology: AdvancedRiotControl
-  position: 3,3
+  position: 4,3
   prerequisites:
   - NonlethalAmmunition
 
 - type: technologyPosition
   id: ConcentratedLaserWeaponry
   technology: ConcentratedLaserWeaponry
-  position: 5,0
+  position: 6,0
   prerequisites:
   - WeaponizedLaserManipulation
 
 - type: technologyPosition
   id: WaveParticleHarnessing
   technology: WaveParticleHarnessing
-  position: 4,1
+  position: 5,1
   prerequisites:
   - WeaponizedLaserManipulation
 
 - type: technologyPosition
   id: KineticModifications
   technology: KineticModifications
-  position: 1,-2
+  position: 2,-2
   prerequisites:
   - SalvageWeapons
 
@@ -317,21 +324,21 @@
 - type: technologyPosition
   id: DualWieldingTechnology
   technology: DualWieldingTechnology
-  position: 4,2
+  position: 5,2
   prerequisites:
   - UraniumMunitions
 
 - type: technologyPosition
   id: PortableMicrofusionWeaponry
   technology: PortableMicrofusionWeaponry
-  position: 6,0
+  position: 7,0
   prerequisites:
   - ConcentratedLaserWeaponry
 
 - type: technologyPosition
   id: ThermalWeaponry
   technology: ThermalWeaponry
-  position: 5,1
+  position: 6,1
   prerequisites:
   - WaveParticleHarnessing
 

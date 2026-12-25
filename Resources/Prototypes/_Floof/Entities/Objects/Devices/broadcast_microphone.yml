@@ -1,0 +1,57 @@
+- type: entity
+  parent: BaseStructureDynamic
+  id: BroadcastMicrophone
+  name: broadcast microphone
+  description: A desk microphone for going on air.
+  components:
+  - type: Sprite
+    sprite: _Floof/Objects/Devices/broadcast_microphone.rsi
+    drawdepth: SmallObjects
+    layers:
+    - state: base
+    - state: off
+      map: [ "off" ]
+      shader: unshaded
+    - state: on
+      map: [ "on" ]
+      shader: unshaded
+      visible: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.15,-0.15,0.15,0.15"
+        density: 20
+        mask:
+        - ItemMask
+  - type: InteractionOutline
+  - type: RadioMicrophone
+    broadcastChannel: RadioShow
+    listenRange: 2
+    unobstructedRequired: true
+  - type: BroadcastMicrophone
+  - type: TelecomExempt
+  - type: DeviceLinkSource
+    ports:
+    - BroadcastMicrophonePort
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        on:
+          True: { visible: true }
+          False: { visible: false }
+        off:
+          True: { visible: false }
+          False: { visible: true }
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
