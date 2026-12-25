@@ -1,0 +1,19 @@
+# threats called in by playing the Number Station CD
+- type: weightedRandom
+  id: NumberStationThreats
+  weights:
+    # Major Threats 20% Chance
+    LoneOp: 0.4
+    Dragon: 0.3
+    # Colossus: 0.2 # Floof - Radio Host, no such threat on Floof
+    Wizard: 0.1
+    # Moderate Threats 60% Chance
+    NinjaBackup: 0.9
+    # Eeeplet: 0.8 # Floof - Radio Host, no such threat on Floof
+    # Rod: 0.4 # Floof - Radio Host, no roleplay potential
+    # RodSlug: 0.2 # Floof - Radio Host, no such threat on Floof
+    Revenant: 0.5
+    # Pirate: 0.2 # Floof - Radio Host, no such threat on Floof
+    # Minor Threats 20% Chance
+    # Clown: 0.4 # Floof - Radio Host, no such threat on Floof
+    # DeadDrop: 0.6 # Floof - Radio Host, no such threat on Floof

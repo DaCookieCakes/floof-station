@@ -16,6 +16,7 @@ using Robust.Shared.Utility;
 // Starlight - Start
 using Content.Shared._Starlight.Language;
 using Content.Server._Starlight.Language;
+using Content.Server._Starlight.StationRadio.Events; // Starlight
 // Starlight - End
 
 namespace Content.Server.Radio.EntitySystems;
@@ -148,6 +149,17 @@ public sealed partial class RadioSystem : SharedRadioSystem
             // send the message
             RaiseLocalEvent(receiver, ref ev);
         }
+
+        // Starlight start
+        if (canSend)
+            RaiseLocalEvent(new RadioSpokeEvent
+            {
+                Channel = channel,
+                Source = messageSource,
+                Message = message,
+                Language = language,
+            });
+        // Starlight end
 
         if (name != Name(messageSource))
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} as {name} on {channel.LocalizedName}: {message}");

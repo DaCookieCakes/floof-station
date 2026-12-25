@@ -53,6 +53,7 @@
   - Medical
   - GenpopEnter
   - GenpopLeave
+  - Journalism # Goobstation
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
@@ -83,4 +84,3 @@
     mask: ClothingMaskNeckGaiterRed
     neck: ClothingNeckCloakHop
     outerClothing: ClothingOuterWinterHoP
-

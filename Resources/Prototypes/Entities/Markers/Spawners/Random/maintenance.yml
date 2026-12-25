@@ -99,6 +99,14 @@
           range: 1, 3
         tableId: SprayPaintTable
       # Floofstation section end
+      # Goobstation - Start - Vinyls and CDs to Maints loot
+      - !type:NestedSelector
+        weight: 4
+        tableId: RandomVinylSleeve
+      - !type:NestedSelector
+        weight: 4
+        tableId: RandomCDDisc
+      # Goobstation - End
     # Uncommon Group
     - !type:GroupSelector
       weight: 23

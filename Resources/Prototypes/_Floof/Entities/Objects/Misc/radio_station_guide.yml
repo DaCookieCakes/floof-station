@@ -1,0 +1,7 @@
+- type: entity
+  parent: Paper
+  id: PaperRadioStationGuide
+  name: radio station notes
+  components:
+  - type: Paper
+    content: paper-radio-station-guide

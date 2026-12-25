@@ -1368,3 +1368,28 @@ Entries:
   id: 165
   time: '2026-12-23T01:17:01.0000000+00:00'
   url: https://github.com/Floof-Station/space-station-14/pull/496
+- author: DaCookieCakes
+  changes:
+    - type: Add
+      message: Added auto-menders from Starlight. Reagent-using brute/burn healers.
+  id: 166
+  time: '2026-12-23T13:11:39.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/497
+- author: Pachat-Kas
+  changes:
+    - type: Fix
+      message: Harpies and moths can fly again, and Harpies can sing again.
+  id: 167
+  time: '2026-12-24T03:36:44.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/499
+- author: Pachat-Kas
+  changes:
+    - type: Add
+      message: >-
+        Ported the Radio Host, with a radio station to broadcast music, CDs and
+        live shows!
+    - type: Add
+      message: Ported tape recorders.
+  id: 168
+  time: '2026-12-25T11:41:29.0000000+00:00'
+  url: https://github.com/Floof-Station/space-station-14/pull/502

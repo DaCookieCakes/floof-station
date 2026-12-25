@@ -11,6 +11,7 @@
   access:
   - Service
   - Maintenance
+  - Journalism # Starlight
 
 - type: startingGear
   id: ReporterGear
@@ -32,3 +33,10 @@
     outerClothing: ClothingOuterCoatTrench
     neck: ClothingNeckTieRed
     gloves: ClothingHandsGlovesFingerless
+  # Starlight Start
+  storage:
+    back:
+    - TapeRecorder
+    - CassetteTape
+    - CassetteTape
+  # Starlight End

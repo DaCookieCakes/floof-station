@@ -33,7 +33,7 @@ public sealed partial class SingerSystem : SharedSingerSystem
     [Dependency] private InstrumentSystem _instrument = default!;
 
     [SubscribeLocalEvent]
-    private void OnStartup(Entity<SingerComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<SingerComponent> ent, ref MapInitEvent args)
     {
         if (!ProtoMan.TryIndex(ent.Comp.Proto, out var singer))
             return;

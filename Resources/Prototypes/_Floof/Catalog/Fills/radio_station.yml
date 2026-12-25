@@ -1,0 +1,8 @@
+- type: entity
+  parent: CdRackFilled
+  id: CdRackFilledFull
+  suffix: full
+  components:
+  - type: UniqueDiscFill
+    min: 10
+    max: 10

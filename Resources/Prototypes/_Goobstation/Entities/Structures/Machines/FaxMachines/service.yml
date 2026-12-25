@@ -1,0 +1,8 @@
+# Radio Host
+- type: entity
+  parent: FaxMachineBase
+  id: FaxMachineRadioHost
+  suffix: "SRV: Radio Host"
+  components:
+    - type: FaxMachine
+      name: "Radio Host"

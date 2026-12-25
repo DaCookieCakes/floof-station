@@ -22,6 +22,5 @@
 # - /Prototypes/_ForkOne
 # - /Prototypes/Catalog/uplink_catalog.yml
 
-- /Prototypes/_Floof/_Partial
 - /Prototypes/_Floof/_Partials
-- /Prototypes/_StarLight/_Partial
+- /Prototypes/_StarLight/_Partials

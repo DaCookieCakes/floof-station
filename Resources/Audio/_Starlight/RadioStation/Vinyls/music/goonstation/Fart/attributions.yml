@@ -1,0 +1,4 @@
+- files: [ "buttris.ogg", "core_of_poo.ogg", "disco_poo.ogg", "eggshell.ogg", "fart_elise.ogg", "poo.ogg", "uguu.ogg", "warriors_honk.ogg" ] # Floof - copyright, removed we_are_number_two.ogg and honkmas.ogg
+  license: "CC-BY-NC-SA-3.0" # Floof - Goonstation assets are CC-BY-NC-SA-3.0, was CC-BY-SA-4.0
+  copyright: "Taken from goonstation"
+  source: "https://github.com/goonstation/goonstation/tree/master/sound/radio_station/music"
