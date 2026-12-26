@@ -1,0 +1,8 @@
+# Flooding
+- type: !PartialOnly entity
+  id: BookshelfFilled
+  components:
+  - type: FloodMask
+    sprite:
+      sprite: _Floof/Flooding/Masks/Bookshelf.rsi
+      state: mask
