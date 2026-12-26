@@ -1,0 +1,8 @@
+# Flooding
+- type: !PartialOnly entity
+  id: BoxMagazine
+  components:
+  - type: FloodMask
+    sprite:
+      sprite: _Floof/Flooding/Masks/BoxMagazineLightRifle.rsi
+      state: mask
