@@ -1,0 +1,7 @@
+# Wrap types
+- type: !PartialOnly entity
+  id: BaseSpeciesMobNoCrawl
+  components:
+  - type: ParcelWrapOverride
+    wrapTypes:
+      WrappedGift: WrappedGiftHumanoid
