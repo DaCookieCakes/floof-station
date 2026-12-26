@@ -1,0 +1,5 @@
+# Flooding
+- type: !PartialOnly entity
+  id: ActionToggleLight
+  components:
+  - type: FloodMask
